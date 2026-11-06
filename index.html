@@ -49,7 +49,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offse
 .skx-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skx-head{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .skx-w{display:inline-block;overflow:hidden;vertical-align:top;margin-right:.22em;padding-bottom:.12em;margin-bottom:-.12em}
-.skx-w>span{display:inline-block;animation:skxWord 1s cubic-bezier(.16,.84,.24,1) backwards}
+.skx-w>span{display:inline-block}
+.skx-rule,.skx-prog{transform-origin:left center}
+.skx-cells>*{box-shadow:0 0 0 1px var(--line)}
 .skx-in{animation:skxUp .9s cubic-bezier(.16,.84,.24,1) backwards}
 .skx-bar{transform-origin:left center;animation:skxDraw 1s cubic-bezier(.65,0,.35,1) backwards}
 .skx-track{animation:skxTrack 1.4s cubic-bezier(.16,.84,.24,1) backwards}
@@ -99,13 +101,23 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 @keyframes skxTrack{from{letter-spacing:0em;opacity:0}to{letter-spacing:.42em;opacity:1}}
 @keyframes skxPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
 @keyframes skxMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes skxFilm{from{transform:scale(.93)}to{transform:none}}
+@keyframes skxFilm{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes skxDown{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:none}}
+@keyframes skxWordDown{from{transform:translateY(-110%)}to{transform:none}}
 @keyframes skxSheen{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(330%) skewX(-20deg)}}
-@supports (animation-timeline: view()){
-.skx-rv{animation:skxUp linear backwards;animation-timeline:view();animation-range:entry 5% cover 30%}
-.skx-rule{transform-origin:left center;animation:skxDraw linear backwards;animation-timeline:view();animation-range:entry 0% cover 40%}
-.skx-prog{transform-origin:left center;animation:skxDraw linear backwards;animation-timeline:view();animation-range:cover 25% cover 60%}
-.skx-film{animation:skxFilm linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+/* Entrances replay every time an element comes back on screen: the script toggles .is-seen */
+@media (prefers-reduced-motion: no-preference){
+.skx-js .skx-rv{opacity:0}
+.skx-js .skx-rv.is-seen{opacity:1;animation:skxUp .9s cubic-bezier(.16,.84,.24,1) backwards}
+.skx-js .skx-rv.is-seen.from-top{animation-name:skxDown}
+.skx-js .skx-w>span{transform:translateY(110%)}
+.skx-js .skx-w.is-seen>span{transform:none;animation:skxWord 1s cubic-bezier(.16,.84,.24,1) backwards}
+.skx-js .skx-w.is-seen.from-top>span{animation-name:skxWordDown}
+.skx-js .skx-rule,.skx-js .skx-prog{transform:scaleX(0)}
+.skx-js .skx-rule.is-seen{transform:none;animation:skxDraw 1s cubic-bezier(.65,0,.35,1) backwards}
+.skx-js .skx-prog.is-seen{transform:none;animation:skxDraw 1.6s cubic-bezier(.65,0,.35,1) backwards}
+.skx-js .skx-film{opacity:0}
+.skx-js .skx-film.is-seen{opacity:1;animation:skxFilm 1.1s cubic-bezier(.16,.84,.24,1) backwards}
 }
 @media (max-width: 860px){.skx-hide-sm{display:none !important}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
@@ -144,35 +156,35 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 <section style="padding: clamp(32px, 5vw, 64px) 0 clamp(48px, 6vw, 80px)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
 <div style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: var(--text-3)">
-<span class="skx-in" style="white-space: nowrap; animation-delay: 150ms">STUDIO BRIEF</span>
-<span class="skx-bar" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: var(--line); animation-delay: 250ms"></span>
-<span class="skx-in" style="white-space: nowrap; animation-delay: 400ms">RE: YOUR NEXT APP</span>
+<span class="skx-rv" style="white-space: nowrap; animation-delay: 150ms">STUDIO BRIEF</span>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: var(--line); animation-delay: 250ms"></span>
+<span class="skx-rv" style="white-space: nowrap; animation-delay: 400ms">RE: YOUR NEXT APP</span>
 </div>
 <h1 style="margin: 28px 0 0; font-size: clamp(2.375rem, 6.2vw, 5.5rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.035em">
 <span class="skx-sr">Let’s build your next big app idea.</span>
 <span aria-hidden="true"><span class="skx-w"><span style="animation-delay: 300ms">Let’s</span></span><span class="skx-w"><span style="animation-delay: 380ms">build</span></span><span class="skx-w"><span style="animation-delay: 460ms">your</span></span><span class="skx-w"><span style="animation-delay: 540ms">next</span></span><span class="skx-w"><span style="animation-delay: 620ms">big</span></span><span class="skx-w"><span style="animation-delay: 700ms">app</span></span><span class="skx-w"><span style="animation-delay: 1100ms">idea.</span></span></span>
 </h1>
 <div style="margin-top: clamp(32px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 64px">
-<p class="skx-in" style="margin: 0; flex: 1 1 380px; max-width: 560px; font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.6; color: var(--text-2); animation-delay: 1250ms">We’re experienced African engineers who use AI every day. You get a properly built website or app, faster and for far less than a US or European agency.</p>
-<div class="skx-in" style="display: flex; flex-wrap: wrap; gap: 12px; animation-delay: 1400ms">
+<p class="skx-rv" style="margin: 0; flex: 1 1 380px; max-width: 560px; font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.6; color: var(--text-2); animation-delay: 1250ms">We’re experienced African engineers who use AI every day. You get a properly built website or app, faster and for far less than a US or European agency.</p>
+<div class="skx-rv" style="display: flex; flex-wrap: wrap; gap: 12px; animation-delay: 1400ms">
 <a class="skx-btn" href="https://wa.me/16785548488?text=Hi%20SkillX%2C%20I'd%20like%20a%20free%20build%20audit." target="_blank" rel="noopener" data-book style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; text-decoration: none">Book a free build audit</a>
 <a class="skx-ghost" href="#film" data-film-open style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 1.5px solid var(--ink); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style="flex: none; fill: currentColor"><path d="M4.5 2.8v10.4L13 8z"></path></svg>Watch how it works</a>
 </div>
 </div>
-<div style="margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line)">
-<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: var(--card); animation-delay: 1600ms">
+<div class="skx-cells" style="margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 1px; padding: 1px">
+<div class="skx-rv" style="flex: 1 1 210px; padding: 18px 20px; background: var(--card); animation-delay: 1600ms">
 <p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: var(--text-3)">SCOPE</p>
 <p style="margin: 10px 0 0; font-size: 16px; font-weight: 600">Website, iPhone and Android</p>
 </div>
-<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: var(--card); animation-delay: 1700ms">
+<div class="skx-rv" style="flex: 1 1 210px; padding: 18px 20px; background: var(--card); animation-delay: 1700ms">
 <p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: var(--text-3)">ALREADY STARTED?</p>
 <p style="margin: 10px 0 0; font-size: 16px; font-weight: 600">Bring what you have</p>
 </div>
-<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: var(--card); animation-delay: 1800ms">
+<div class="skx-rv" style="flex: 1 1 210px; padding: 18px 20px; background: var(--card); animation-delay: 1800ms">
 <p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: var(--text-3)">PRICING</p>
 <p style="margin: 10px 0 0; font-size: 16px; font-weight: 600">One fixed price</p>
 </div>
-<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: var(--inv-bg); color: var(--inv-text); animation-delay: 1900ms">
+<div class="skx-rv" style="flex: 1 1 210px; padding: 18px 20px; background: var(--inv-bg); color: var(--inv-text); animation-delay: 1900ms">
 <p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: var(--inv-text-2)">STATUS</p>
 <p style="margin: 10px 0 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><span class="skx-dot" aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold)"></span>Taking new builds</p>
 </div>
@@ -248,7 +260,7 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--inv-text-2)">less per hour than a senior developer in North America, for the same level of experience.</p>
 </div>
 </div>
-<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line)">
+<div class="skx-cells" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 1px; padding: 1px">
 <div class="skx-rv" style="flex: 1 1 260px; padding: 22px 24px; background: var(--card-alt)">
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Experienced engineers</h3>
 <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-2)">Senior developers who have shipped real apps. Not juniors learning on your project.</p>
@@ -939,36 +951,103 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     update();
   }
 
+  /* ---- Entrances replay: each animated block re-runs its entrance every time it comes back on screen.
+     Reset once it is fully off screen; content arriving from above slides down instead of up. ---- */
+  var calmPage = false;
+  try { calmPage = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var headBar = document.querySelector('.skx-head');
+  var headGap = function () { return headBar ? Math.round(headBar.getBoundingClientRect().height) : 0; };
+  // Watch one element: onIn() when it comes on screen, onOut() once it is completely off screen (the header counts as off screen).
+  var watchScreen = function (el, onIn, onOut, insetBottom) {
+    if (!el || !('IntersectionObserver' in window)) return false;
+    var top = '-' + headGap() + 'px';
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) onIn(e); });
+    }, { rootMargin: top + ' 0px ' + (insetBottom || '0px') + ' 0px' }).observe(el);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (!e.isIntersecting) onOut(e); });
+    }, { rootMargin: top + ' 0px 0px 0px' }).observe(el);
+    return true;
+  };
+  var goingUp = false, lastY = window.pageYOffset;
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset;
+    if (y !== lastY) { goingUp = y < lastY; lastY = y; }
+  }, { passive: true });
+
+  var entrances = Array.prototype.slice.call(document.querySelectorAll('.skx-rv, .skx-rule, .skx-prog, .skx-w, .skx-film'));
+  var moving = function (el) { return el.classList.contains('skx-w') ? el.firstElementChild : el; };
+  entrances.forEach(function (el) {
+    var m = moving(el);
+    if (m && m.style.animationDelay) el.setAttribute('data-first-delay', m.style.animationDelay);
+  });
+  if (calmPage || !('IntersectionObserver' in window)) {
+    entrances.forEach(function (el) { el.classList.add('is-seen'); });
+  } else {
+    var firstPass = true;      // the opening sequence on page load keeps its own timing
+    var queue = [], flushing = 0;
+    var flush = function () {
+      flushing = 0;
+      var batch = queue.filter(function (el) { return !el.classList.contains('is-seen'); });
+      queue = [];
+      batch.sort(function (a, b) {
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return (Math.round(ra.top) - Math.round(rb.top)) || (ra.left - rb.left);
+      });
+      var base = 0, step = 0;
+      if (firstPass) batch.forEach(function (el) { if (el.hasAttribute('data-first-delay')) base = Math.max(base, parseFloat(el.getAttribute('data-first-delay')) || 0); });
+      batch.forEach(function (el) {
+        var m = moving(el);
+        var delay = firstPass && el.hasAttribute('data-first-delay') ? el.getAttribute('data-first-delay') : (base + Math.min(step++ * 60, 600)) + 'ms';
+        if (m) m.style.animationDelay = delay;
+        el.classList.toggle('from-top', goingUp && !firstPass);
+        el.classList.add('is-seen');
+      });
+      firstPass = false;
+    };
+    var edge = '-' + headGap() + 'px';
+    var showIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) queue.push(e.target); });
+      if (queue.length) { if (!flushing) flushing = requestAnimationFrame(flush); }
+      else firstPass = false;
+    }, { rootMargin: edge + ' 0px -5% 0px' });
+    var hideIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (!e.isIntersecting) e.target.classList.remove('is-seen', 'from-top'); });
+    }, { rootMargin: edge + ' 0px 0px 0px' });
+    entrances.forEach(function (el) { showIO.observe(el); hideIO.observe(el); });
+  }
+
   /* ---- Cost: bars grow and the difference counts up when the section scrolls into view ---- */
   var cost = document.querySelector('[data-cost]');
   if (cost) {
     var counts = cost.querySelectorAll('[data-count]');
-    var still = false;
+    var still = false, countRaf = 0;
     try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     var revealCost = function () {
       cost.classList.add('is-in');
       if (still) return;
       var targets = Array.prototype.map.call(counts, function (el) { return +el.getAttribute('data-count'); });
       var t0 = null;
+      if (countRaf) cancelAnimationFrame(countRaf);
       var step = function (ts) {
         if (t0 === null) t0 = ts;
         var p = Math.min(1, (ts - t0) / 1400);
         var eased = 1 - Math.pow(1 - p, 3);
         Array.prototype.forEach.call(counts, function (el, i) { el.textContent = String(Math.round(targets[i] * eased)); });
-        if (p < 1) requestAnimationFrame(step);
+        countRaf = p < 1 ? requestAnimationFrame(step) : 0;
       };
-      requestAnimationFrame(step);
+      countRaf = requestAnimationFrame(step);
+    };
+    var resetCost = function () {
+      if (countRaf) { cancelAnimationFrame(countRaf); countRaf = 0; }
+      cost.classList.remove('is-in');
+      Array.prototype.forEach.call(counts, function (el) { el.textContent = '0'; });
     };
     if (still || !('IntersectionObserver' in window)) {
       revealCost();
     } else {
-      Array.prototype.forEach.call(counts, function (el) { el.textContent = '0'; });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { io.disconnect(); revealCost(); }
-        });
-      }, { threshold: 0.35 });
-      io.observe(cost);
+      resetCost();
+      watchScreen(cost, function () { if (!cost.classList.contains('is-in')) revealCost(); }, resetCost, '-25%');
     }
   }
 
@@ -1065,14 +1144,18 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
   }
 
   var ms = 0, bms = 0;
+  var termOn = false, boardOn = false;
   renderBoard(0);
   renderTerminal(0);
+  // Both start over from the beginning every time they come back on screen, and only run while visible.
+  var termBox = typedEl ? typedEl.closest('figure') : null;
+  var boardBox = pills.length ? pills[0].closest('article').parentElement : null;
+  if (!watchScreen(termBox, function () { if (!termOn) { ms = 0; renderTerminal(0); } termOn = true; }, function () { termOn = false; })) termOn = true;
+  if (!watchScreen(boardBox, function () { if (!boardOn) { bms = 0; renderBoard(0); } boardOn = true; }, function () { boardOn = false; })) boardOn = true;
   setInterval(function () {
     if (document.hidden) return;
-    ms = ms >= 11600 ? 0 : ms + 80;
-    bms = bms >= 16250 ? 0 : bms + 80;
-    renderBoard(bms);
-    renderTerminal(ms);
+    if (termOn) { ms = ms >= 11600 ? 0 : ms + 80; renderTerminal(ms); }
+    if (boardOn) { bms = bms >= 16250 ? 0 : bms + 80; renderBoard(bms); }
   }, 80);
 })();
 </script>
