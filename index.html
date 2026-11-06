@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillX Development Studio · Vibe coding can’t build you a proper app alone</title>
+<meta name="description" content="AI gets you a demo. SkillX builds the real app: sign-in, payments, native iOS and Android, store review and an admin console. Book a free build audit.">
+<meta property="og:title" content="SkillX Development Studio">
+<meta property="og:description" content="Vibe coding can’t build you a proper app alone. Book a free build audit.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--gold:#D4A843}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#FFFFFF}
+a{color:#111111}a:hover{color:#111111}
+html{scroll-behavior:smooth}
+a:focus-visible,summary:focus-visible{outline:2px solid #111111;outline-offset:3px}
+.skx-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skx-head{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.skx-w{display:inline-block;overflow:hidden;vertical-align:top;margin-right:.22em;padding-bottom:.12em;margin-bottom:-.12em}
+.skx-w>span{display:inline-block;animation:skxWord 1s cubic-bezier(.16,.84,.24,1) backwards}
+.skx-in{animation:skxUp .9s cubic-bezier(.16,.84,.24,1) backwards}
+.skx-bar{transform-origin:left center;animation:skxDraw 1s cubic-bezier(.65,0,.35,1) backwards}
+.skx-track{animation:skxTrack 1.4s cubic-bezier(.16,.84,.24,1) backwards}
+.skx-dot{animation:skxPulse 1.6s ease-in-out infinite}
+.skx-marq{display:flex;width:max-content;animation:skxMarquee 38s linear infinite}
+.skx-btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.skx-btn:hover{transform:translateY(-2px)}
+.skx-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0));animation:skxSheen 3.6s ease-in-out infinite;pointer-events:none}
+.skx-ghost{transition:background-color .25s,color .25s}
+.skx-ghost:hover{background-color:#111111;color:#FFFFFF !important}
+.skx-ghost-d{transition:background-color .25s,color .25s}
+.skx-ghost-d:hover{background-color:#FFFFFF;color:#111111 !important}
+.skx-card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.skx-card:hover{transform:translateY(-8px);border-color:#111111 !important;box-shadow:0 24px 48px -28px rgba(17,17,17,.5)}
+.skx-pill{transition:background-color .5s,color .5s,border-color .5s}
+.skx-fill{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.skx-link{transition:opacity .2s}
+.skx-link:hover{opacity:.5}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.skx-plus{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+details[open] .skx-plus{transform:rotate(45deg)}
+details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backwards}
+@keyframes skxUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes skxWord{from{transform:translateY(110%)}to{transform:none}}
+@keyframes skxDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes skxTrack{from{letter-spacing:0em;opacity:0}to{letter-spacing:.42em;opacity:1}}
+@keyframes skxPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+@keyframes skxMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes skxSheen{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(330%) skewX(-20deg)}}
+@supports (animation-timeline: view()){
+.skx-rv{animation:skxUp linear backwards;animation-timeline:view();animation-range:entry 5% cover 30%}
+.skx-rule{transform-origin:left center;animation:skxDraw linear backwards;animation-timeline:view();animation-range:entry 0% cover 40%}
+.skx-prog{transform-origin:left center;animation:skxDraw linear backwards;animation-timeline:view();animation-range:cover 25% cover 60%}
+}
+@media (max-width: 860px){.skx-hide-sm{display:none !important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="top" style="background: #FFFFFF; color: #111111; font-family: 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; overflow-x: clip">
+
+<header class="skx-head" style="position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.88); border-bottom: 1px solid #ECEEED">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px clamp(20px, 5vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" aria-label="SkillX Development Studio home" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; color: #111111; text-decoration: none">
+<span class="skx-bar" aria-hidden="true" style="display: block; width: 84px; height: 3px; background: #111111"></span>
+<span class="skx-in" style="font-size: 24px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; animation-delay: 150ms">SkillX</span>
+<span class="skx-track" style="font-size: 9px; letter-spacing: 0.42em; line-height: 1; color: #6E6E6E; animation-delay: 300ms">DEVELOPMENT STUDIO</span>
+</a>
+<nav class="skx-hide-sm" aria-label="Main" style="display: flex; align-items: center; gap: 28px; font-size: 11px; font-weight: 700; letter-spacing: 0.22em">
+<a class="skx-link skx-in" href="#review" style="padding: 12px 0; color: #111111; text-decoration: none; animation-delay: 350ms">REVIEW</a>
+<a class="skx-link skx-in" href="#work" style="padding: 12px 0; color: #111111; text-decoration: none; animation-delay: 420ms">WORK</a>
+<a class="skx-link skx-in" href="#process" style="padding: 12px 0; color: #111111; text-decoration: none; animation-delay: 490ms">PROCESS</a>
+<a class="skx-link skx-in" href="#services" style="padding: 12px 0; color: #111111; text-decoration: none; animation-delay: 560ms">SERVICES</a>
+<a class="skx-link skx-in" href="#faq" style="padding: 12px 0; color: #111111; text-decoration: none; animation-delay: 630ms">FAQ</a>
+</nav>
+<a class="skx-btn skx-in" href="#contact" data-book style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; animation-delay: 500ms">Book a free build audit</a>
+</div>
+</header>
+
+<section style="padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 96px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">
+<span class="skx-in" style="white-space: nowrap; animation-delay: 150ms">STUDIO BRIEF</span>
+<span class="skx-bar" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: #D9DBDA; animation-delay: 250ms"></span>
+<span class="skx-in" style="white-space: nowrap; animation-delay: 400ms">RE: VIBE CODING</span>
+</div>
+<h1 style="margin: 36px 0 0; font-size: clamp(2.75rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em">
+<span class="skx-sr">Vibe coding can’t build you a proper app alone.</span>
+<span aria-hidden="true"><span class="skx-w"><span style="animation-delay: 300ms">Vibe</span></span><span class="skx-w"><span style="animation-delay: 380ms">coding</span></span><span class="skx-w"><span style="animation-delay: 460ms">can’t</span></span><span class="skx-w"><span style="animation-delay: 540ms">build</span></span><span class="skx-w"><span style="animation-delay: 620ms">you</span></span><span class="skx-w"><span style="animation-delay: 700ms">a</span></span><span class="skx-w"><span style="animation-delay: 780ms">proper</span></span><span class="skx-w"><span style="animation-delay: 860ms">app</span></span><span class="skx-w"><span style="animation-delay: 1300ms">alone.</span></span></span>
+</h1>
+<div style="margin-top: clamp(40px, 5vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px 64px">
+<div style="flex: 1 1 360px; max-width: 500px; display: flex; flex-direction: column; gap: 28px">
+<p class="skx-in" style="margin: 0; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.6; color: #646464; animation-delay: 1350ms">AI will get you a demo by the weekend. Real users, real payments and an App Store listing still need engineers. SkillX takes your idea, or the prototype you’ve already prompted, and builds it into an app that holds up.</p>
+<div class="skx-in" style="display: flex; flex-wrap: wrap; gap: 12px; animation-delay: 1500ms">
+<a class="skx-btn" href="#contact" data-book style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: #111111; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">Book a free build audit</a>
+<a class="skx-ghost" href="#review" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1.5px solid #111111; color: #111111; font-size: 15px; font-weight: 700; text-decoration: none">Watch a launch review</a>
+</div>
+</div>
+<figure class="skx-in" aria-label="An AI builder says the app is ready. The launch checks say otherwise, and SkillX fixes each one." style="margin: 0; flex: 1 1 440px; max-width: 560px; min-width: 0; background: #111111; color: #FFFFFF; border-radius: 8px; overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace; box-shadow: 0 40px 80px -40px rgba(17,17,17,0.55); animation-delay: 1000ms">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #2A2A2A">
+<span style="font-size: 12px; color: #8C8C8C">prototype-preview</span>
+<span data-tpill style="font-size: 12px; color: #8C8C8C; border: 1px solid #2A2A2A; border-radius: 999px; padding: 4px 10px; white-space: nowrap; transition: color .4s, border-color .4s">live preview</span>
+</div>
+<div style="padding: 22px 18px 4px; min-height: 80px; font-size: 14px; line-height: 1.5">
+<p style="margin: 0; color: #FFFFFF">› <span data-typed></span><span data-caret aria-hidden="true" style="display: inline-block; width: 8px; height: 16px; margin-left: 2px; vertical-align: -3px; background: var(--gold); opacity: 1"></span></p>
+<p data-reply style="margin: 6px 0 0; padding-left: 16px; color: #8C8C8C; opacity: 0; transition: opacity .4s">Done! Your app is production-ready.</p>
+</div>
+<div style="padding: 18px 18px 22px">
+<p style="margin: 0 0 12px; font-family: 'Arimo', sans-serif; font-size: 10px; letter-spacing: 0.28em; color: #8C8C8C">LAUNCH CHECKS</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.5">
+<li data-check="1" style="display: flex; align-items: flex-start; gap: 10px; color: #D6D6D6; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s, color .4s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #8C8C8C; stroke-width: 1.75; stroke-linecap: round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path></svg><span data-strike="1" style="text-decoration: none">Any logged-in user can read every profile</span></li>
+<li data-check="2" style="display: flex; align-items: flex-start; gap: 10px; color: #D6D6D6; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s, color .4s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #8C8C8C; stroke-width: 1.75; stroke-linecap: round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path></svg><span data-strike="2" style="text-decoration: none">Orders marked paid before the money lands</span></li>
+<li data-check="3" style="display: flex; align-items: flex-start; gap: 10px; color: #D6D6D6; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s, color .4s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #8C8C8C; stroke-width: 1.75; stroke-linecap: round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path></svg><span data-strike="3" style="text-decoration: none">No push notifications on iPhone</span></li>
+<li data-check="4" style="display: flex; align-items: flex-start; gap: 10px; color: #D6D6D6; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s, color .4s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: #8C8C8C; stroke-width: 1.75; stroke-linecap: round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path></svg><span data-strike="4" style="text-decoration: none">App Store review: rejected under guideline 4.2</span></li>
+</ul>
+</div>
+<div data-divider style="display: flex; align-items: center; gap: 12px; padding: 0 18px; opacity: 0; transition: opacity .5s">
+<span data-dvline aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right center; transition: transform .8s cubic-bezier(.2,.8,.2,1)"></span>
+<span style="flex: none; font-family: 'Arimo', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; color: var(--gold)">SKILLX TAKES IT FROM HERE</span>
+<span data-dvline aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left center; transition: transform .8s cubic-bezier(.2,.8,.2,1)"></span>
+</div>
+<div style="padding: 18px 18px 24px">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.5">
+<li data-fix="1" style="display: flex; align-items: flex-start; gap: 10px; color: #FFFFFF; opacity: 0; transform: translateX(-12px); transition: opacity .45s, transform .45s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Each user sees only their own data</span></li>
+<li data-fix="2" style="display: flex; align-items: flex-start; gap: 10px; color: #FFFFFF; opacity: 0; transform: translateX(-12px); transition: opacity .45s, transform .45s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Payments confirmed by the provider, not the browser</span></li>
+<li data-fix="3" style="display: flex; align-items: flex-start; gap: 10px; color: #FFFFFF; opacity: 0; transform: translateX(-12px); transition: opacity .45s, transform .45s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Native iOS and Android builds with push</span></li>
+<li data-fix="4" style="display: flex; align-items: flex-start; gap: 10px; color: #FFFFFF; opacity: 0; transform: translateX(-12px); transition: opacity .45s, transform .45s"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 2px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Store submission and review handled</span></li>
+</ul>
+</div>
+</figure>
+</div>
+<div style="margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 1px; background: #D9DBDA; border: 1px solid #D9DBDA">
+<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: #FFFFFF; animation-delay: 1600ms">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">SCOPE</p>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 700">Web, iOS and Android</p>
+</div>
+<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: #FFFFFF; animation-delay: 1700ms">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">PROTOTYPE</p>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 700">Bring the one you have</p>
+</div>
+<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: #FFFFFF; animation-delay: 1800ms">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">PRICING</p>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 700">Fixed, after the audit</p>
+</div>
+<div class="skx-in" style="flex: 1 1 210px; padding: 18px 20px; background: #111111; color: #FFFFFF; animation-delay: 1900ms">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #A6A6A6">STATUS</p>
+<p style="margin: 10px 0 0; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700"><span class="skx-dot" aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold)"></span>Taking new builds</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Where we start" style="background: #111111; color: #FFFFFF; overflow: hidden; padding: 18px 0">
+<p class="skx-sr">Prototyped in Lovable, Bolt, Replit, Cursor or v0? Good. That’s where we start.</p>
+<div class="skx-marq" aria-hidden="true">
+<span style="padding-right: 3em; font-size: 12px; font-weight: 700; letter-spacing: 0.32em; white-space: nowrap">PROTOTYPED IN LOVABLE · BOLT · REPLIT · CURSOR · V0 · GOOD. THAT’S WHERE WE START · PROTOTYPED IN LOVABLE · BOLT · REPLIT · CURSOR · V0 · GOOD. THAT’S WHERE WE START ·</span>
+<span style="padding-right: 3em; font-size: 12px; font-weight: 700; letter-spacing: 0.32em; white-space: nowrap">PROTOTYPED IN LOVABLE · BOLT · REPLIT · CURSOR · V0 · GOOD. THAT’S WHERE WE START · PROTOTYPED IN LOVABLE · BOLT · REPLIT · CURSOR · V0 · GOOD. THAT’S WHERE WE START ·</span>
+</div>
+</section>
+
+<section id="review" style="padding: clamp(72px, 9vw, 120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div class="skx-rv" style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">
+<span style="white-space: nowrap">LAUNCH REVIEW</span>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: #D9DBDA"></span>
+<span style="white-space: nowrap">YOUR APP, AFTER THE PROMPT</span>
+</div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px">
+<h2 class="skx-rv" style="margin: 0; flex: 1 1 520px; font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em">The demo is the easy part.</h2>
+<p class="skx-rv" style="margin: 0; flex: 1 1 340px; max-width: 460px; font-size: 18px; line-height: 1.6; color: #646464">This is how a vibe-coded app reads in a SkillX launch review, and how each item ends up once we’re done.</p>
+</div>
+<div class="skx-rv" style="margin-top: 40px; padding: 18px 20px; background: #F4F5F4; border-left: 4px solid #111111; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px">
+<p style="margin: 0; flex: 1 1 280px; font-size: 15px; line-height: 1.5; color: #333333"><strong style="color: #111111"><span data-done>0</span> of 6 delivered.</strong> Every item moves from review to built and working.</p>
+<div aria-hidden="true" style="flex: 1 1 240px; height: 6px; background: #E4E6E5; overflow: hidden">
+<div class="skx-fill" data-fill style="height: 100%; width: 0%; background: #111111"></div>
+</div>
+</div>
+<p class="skx-rv" style="margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; line-height: 1.5; color: #646464"><span><strong style="color: #111111">Under review</strong> checking the cause</span><span><strong style="color: #111111">Fix underway</strong> confirmed, being fixed</span><span><strong style="color: #111111">In progress</strong> being built now</span><span><strong style="color: #111111">Delivered</strong> built and working</span></p>
+<div style="margin-top: 32px; display: flex; flex-direction: column; gap: 20px">
+
+<article style="position: sticky; top: 104px; background: #FFFFFF; border: 1px solid #D9DBDA; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 -20px 40px -28px rgba(17,17,17,0.35)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 8px; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">01</span>
+<h3 style="margin: 0; flex: 1 1 220px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Sign-in and accounts</h3>
+<span class="skx-pill" data-pill="0" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1.5px solid #B5B5B5; background: #FFFFFF; color: #646464; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; white-space: nowrap">UNDER REVIEW</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #ECEEED">
+<p style="margin: 0; display: flex; gap: 16px; font-size: 16px; line-height: 1.5; color: #767676"><span style="flex: 0 0 72px; padding-top: 4px; font-size: 10px; letter-spacing: 0.24em; color: #6E6E6E">PROMPT</span><span style="flex: 1 1 auto; min-width: 0; text-decoration: line-through">A login screen.</span></p>
+<p style="margin: 0; display: flex; gap: 16px; font-size: 17px; line-height: 1.5; color: #111111"><span style="flex: 0 0 72px; padding-top: 3px"><span style="display: inline-block; padding: 3px 6px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.2em">SKILLX</span></span><span style="flex: 1 1 auto; min-width: 0">Sessions, roles, invites and password recovery that hold up.</span></p>
+</div>
+</article>
+
+<article style="position: sticky; top: 120px; background: #FFFFFF; border: 1px solid #D9DBDA; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 -20px 40px -28px rgba(17,17,17,0.35)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 8px; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">02</span>
+<h3 style="margin: 0; flex: 1 1 220px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Your users’ data</h3>
+<span class="skx-pill" data-pill="1" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1.5px solid #B5B5B5; background: #FFFFFF; color: #646464; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; white-space: nowrap">UNDER REVIEW</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #ECEEED">
+<p style="margin: 0; display: flex; gap: 16px; font-size: 16px; line-height: 1.5; color: #767676"><span style="flex: 0 0 72px; padding-top: 4px; font-size: 10px; letter-spacing: 0.24em; color: #6E6E6E">PROMPT</span><span style="flex: 1 1 auto; min-width: 0; text-decoration: line-through">Open database rules, keys in the browser.</span></p>
+<p style="margin: 0; display: flex; gap: 16px; font-size: 17px; line-height: 1.5; color: #111111"><span style="flex: 0 0 72px; padding-top: 3px"><span style="display: inline-block; padding: 3px 6px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.2em">SKILLX</span></span><span style="flex: 1 1 auto; min-width: 0">Locked-down access rules, with secrets kept on the server.</span></p>
+</div>
+</article>
+
+<article style="position: sticky; top: 136px; background: #FFFFFF; border: 1px solid #D9DBDA; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 -20px 40px -28px rgba(17,17,17,0.35)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 8px; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">03</span>
+<h3 style="margin: 0; flex: 1 1 220px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Payments and checkout</h3>
+<span class="skx-pill" data-pill="2" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1.5px solid #B5B5B5; background: #FFFFFF; color: #646464; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; white-space: nowrap">UNDER REVIEW</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #ECEEED">
+<p style="margin: 0; display: flex; gap: 16px; font-size: 16px; line-height: 1.5; color: #767676"><span style="flex: 0 0 72px; padding-top: 4px; font-size: 10px; letter-spacing: 0.24em; color: #6E6E6E">PROMPT</span><span style="flex: 1 1 auto; min-width: 0; text-decoration: line-through">A checkout button.</span></p>
+<p style="margin: 0; display: flex; gap: 16px; font-size: 17px; line-height: 1.5; color: #111111"><span style="flex: 0 0 72px; padding-top: 3px"><span style="display: inline-block; padding: 3px 6px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.2em">SKILLX</span></span><span style="flex: 1 1 auto; min-width: 0">Payments confirmed by the provider, with escrow and refunds.</span></p>
+</div>
+</article>
+
+<article style="position: sticky; top: 152px; background: #FFFFFF; border: 1px solid #D9DBDA; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 -20px 40px -28px rgba(17,17,17,0.35)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 8px; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">04</span>
+<h3 style="margin: 0; flex: 1 1 220px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Native apps and push</h3>
+<span class="skx-pill" data-pill="3" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1.5px solid #B5B5B5; background: #FFFFFF; color: #646464; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; white-space: nowrap">UNDER REVIEW</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #ECEEED">
+<p style="margin: 0; display: flex; gap: 16px; font-size: 16px; line-height: 1.5; color: #767676"><span style="flex: 0 0 72px; padding-top: 4px; font-size: 10px; letter-spacing: 0.24em; color: #6E6E6E">PROMPT</span><span style="flex: 1 1 auto; min-width: 0; text-decoration: line-through">A website wrapped in an app.</span></p>
+<p style="margin: 0; display: flex; gap: 16px; font-size: 17px; line-height: 1.5; color: #111111"><span style="flex: 0 0 72px; padding-top: 3px"><span style="display: inline-block; padding: 3px 6px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.2em">SKILLX</span></span><span style="flex: 1 1 auto; min-width: 0">Real iOS and Android builds with push and deep links.</span></p>
+</div>
+</article>
+
+<article style="position: sticky; top: 168px; background: #FFFFFF; border: 1px solid #D9DBDA; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 -20px 40px -28px rgba(17,17,17,0.35)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 8px; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">05</span>
+<h3 style="margin: 0; flex: 1 1 220px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Store review</h3>
+<span class="skx-pill" data-pill="4" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1.5px solid #B5B5B5; background: #FFFFFF; color: #646464; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; white-space: nowrap">UNDER REVIEW</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #ECEEED">
+<p style="margin: 0; display: flex; gap: 16px; font-size: 16px; line-height: 1.5; color: #767676"><span style="flex: 0 0 72px; padding-top: 4px; font-size: 10px; letter-spacing: 0.24em; color: #6E6E6E">PROMPT</span><span style="flex: 1 1 auto; min-width: 0; text-decoration: line-through">A rejection under guideline 4.2.</span></p>
+<p style="margin: 0; display: flex; gap: 16px; font-size: 17px; line-height: 1.5; color: #111111"><span style="flex: 0 0 72px; padding-top: 3px"><span style="display: inline-block; padding: 3px 6px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.2em">SKILLX</span></span><span style="flex: 1 1 auto; min-width: 0">Submission, reviewer questions and resubmits handled.</span></p>
+</div>
+</article>
+
+<article style="position: sticky; top: 184px; background: #FFFFFF; border: 1px solid #D9DBDA; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 -20px 40px -28px rgba(17,17,17,0.35)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 8px; background: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">06</span>
+<h3 style="margin: 0; flex: 1 1 220px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Running the business</h3>
+<span class="skx-pill" data-pill="5" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1.5px solid #B5B5B5; background: #FFFFFF; color: #646464; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; white-space: nowrap">UNDER REVIEW</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #ECEEED">
+<p style="margin: 0; display: flex; gap: 16px; font-size: 16px; line-height: 1.5; color: #767676"><span style="flex: 0 0 72px; padding-top: 4px; font-size: 10px; letter-spacing: 0.24em; color: #6E6E6E">PROMPT</span><span style="flex: 1 1 auto; min-width: 0; text-decoration: line-through">Editing the database by hand.</span></p>
+<p style="margin: 0; display: flex; gap: 16px; font-size: 17px; line-height: 1.5; color: #111111"><span style="flex: 0 0 72px; padding-top: 3px"><span style="display: inline-block; padding: 3px 6px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.2em">SKILLX</span></span><span style="flex: 1 1 auto; min-width: 0">An admin console for approvals, moderation and analytics.</span></p>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="work" style="padding: clamp(72px, 9vw, 120px) 0; background: #F4F5F4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div class="skx-rv" style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">
+<span style="white-space: nowrap">RECENT BUILD</span>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: #D9DBDA"></span>
+<span style="white-space: nowrap">REF SKX-2026-0142</span>
+</div>
+<h2 class="skx-rv" style="margin: 28px 0 0; max-width: 980px; font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em">It came in as a prototype. It’s leaving as a product.</h2>
+<p class="skx-rv" style="margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #646464">A private network app for dating, connections and trusted commerce, prototyped with AI. We kept the design and built the product underneath it.</p>
+<div class="skx-rv" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 1px; background: #D9DBDA; border: 1px solid #D9DBDA">
+<div style="flex: 1 1 210px; padding: 18px 20px; background: #FFFFFF">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">TYPE</p>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 700">Private network app</p>
+</div>
+<div style="flex: 1 1 210px; padding: 18px 20px; background: #FFFFFF">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">PLATFORMS</p>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 700">iOS, Android and web</p>
+</div>
+<div style="flex: 1 1 210px; padding: 18px 20px; background: #FFFFFF">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">LANGUAGES</p>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 700">English and French</p>
+</div>
+<div style="flex: 1 1 210px; padding: 18px 20px; background: #111111; color: #FFFFFF">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #A6A6A6">PAYMENTS</p>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 700">Flutterwave, Paystack, Stripe</p>
+</div>
+</div>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div class="skx-rv" style="flex: 1 1 280px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">CAME IN AS</p>
+<ul style="list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid #D9DBDA; font-size: 17px; line-height: 1.5; color: #646464">
+<li style="padding: 14px 0; border-bottom: 1px solid #D9DBDA">A front-end prototype built with AI</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #D9DBDA">Every flow designed, nothing behind it</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #D9DBDA">No backend, payments or admin</li>
+</ul>
+</div>
+<div style="flex: 2 1 440px">
+<p class="skx-rv" style="margin: 0; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">WHAT WE BUILT</p>
+<ul style="list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid #D9DBDA">
+<li class="skx-rv" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9DBDA"><span style="font-size: 17px; line-height: 1.5; font-weight: 700">Native iOS and Android apps</span><span style="flex: none; padding: 5px 10px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.16em">BUILT</span></li>
+<li class="skx-rv" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9DBDA"><span style="font-size: 17px; line-height: 1.5; font-weight: 700">Matching, invite-only referrals, messaging and push</span><span style="flex: none; padding: 5px 10px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.16em">BUILT</span></li>
+<li class="skx-rv" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9DBDA"><span style="font-size: 17px; line-height: 1.5; font-weight: 700">Escrow payments, provider picked by region</span><span style="flex: none; padding: 5px 10px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.16em">BUILT</span></li>
+<li class="skx-rv" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9DBDA"><span style="font-size: 17px; line-height: 1.5; font-weight: 700">Web memberships alongside in-app purchases</span><span style="flex: none; padding: 5px 10px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.16em">BUILT</span></li>
+<li class="skx-rv" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9DBDA"><span style="font-size: 17px; line-height: 1.5; font-weight: 700">Admin portal for approvals, moderation and analytics</span><span style="flex: none; padding: 5px 10px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.16em">BUILT</span></li>
+<li class="skx-rv" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #D9DBDA"><span style="font-size: 17px; line-height: 1.5; font-weight: 700">English and French throughout</span><span style="flex: none; padding: 5px 10px; background: var(--gold); color: #111111; font-size: 10px; font-weight: 700; letter-spacing: 0.16em">BUILT</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process" style="padding: clamp(72px, 9vw, 120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div class="skx-rv" style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">
+<span style="white-space: nowrap">PROCESS</span>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: #D9DBDA"></span>
+<span style="white-space: nowrap">FOUR STEPS</span>
+</div>
+<h2 class="skx-rv" style="margin: 28px 0 0; font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em">How a SkillX build runs</h2>
+<div aria-hidden="true" style="margin-top: 56px; height: 2px; background: #ECEEED; position: relative; overflow: hidden">
+<div class="skx-prog" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #111111"></div>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px">
+<li class="skx-rv" style="flex: 1 1 220px; padding-top: 28px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">STEP 01</p>
+<h3 style="margin: 14px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Audit</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #646464">Send us the idea, the repo or the half-working app. You get a written audit: what’s solid, what’s broken and what it takes to ship.</p>
+</li>
+<li class="skx-rv" style="flex: 1 1 220px; padding-top: 28px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">STEP 02</p>
+<h3 style="margin: 14px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Brief</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #646464">A fixed-scope project brief with milestones and one price. You know the number before we write a line.</p>
+</li>
+<li class="skx-rv" style="flex: 1 1 220px; padding-top: 28px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">STEP 03</p>
+<h3 style="margin: 14px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Build</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #646464">Milestone by milestone, with a working build to test after each one. No big reveal at the end.</p>
+</li>
+<li class="skx-rv" style="flex: 1 1 220px; padding-top: 28px">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">STEP 04</p>
+<h3 style="margin: 14px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Launch</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #646464">We deploy, take your app through store review and stay on after go-live.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="services" style="padding: clamp(72px, 9vw, 120px) 0; background: #F4F5F4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div class="skx-rv" style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">
+<span style="white-space: nowrap">ENGAGEMENTS</span>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: #D9DBDA"></span>
+<span style="white-space: nowrap">THREE WAYS IN</span>
+</div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px">
+<h2 class="skx-rv" style="margin: 0; flex: 1 1 480px; font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em">Three ways to work with us</h2>
+<p class="skx-rv" style="margin: 0; flex: 1 1 300px; max-width: 420px; font-size: 18px; line-height: 1.6; color: #646464">Pick the one that matches where your app is today.</p>
+</div>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px">
+
+<div class="skx-rv" style="flex: 1 1 300px; display: flex">
+<article class="skx-card" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 18px; padding: 32px 28px; background: #111111; color: #FFFFFF; border: 1px solid #111111">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: var(--gold)">BUILT IT WITH AI? START HERE</p>
+<h3 style="margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -0.04em; line-height: 1">Rescue</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.4">You prompted it. We make it real.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A6A6A6">For apps that work in the demo and nowhere else.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Security and data fixes</span></li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Accounts and payments done properly</span></li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>App Store and Play Store submission</span></li>
+</ul>
+<p style="margin: auto 0 0; padding-top: 20px; border-top: 1px solid #2E2E2E; font-size: 17px; font-weight: 700">Fixed quote after the audit</p>
+</article>
+</div>
+
+<div class="skx-rv" style="flex: 1 1 300px; display: flex">
+<article class="skx-card" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 18px; padding: 32px 28px; background: #FFFFFF; border: 1px solid #D9DBDA">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">FOR NEW PRODUCTS</p>
+<h3 style="margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -0.04em; line-height: 1">Build</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.4">From idea to launch.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #646464">For founders starting from a brief, a deck or a sketch.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Product and interface design</span></li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Web plus native iOS and Android</span></li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Admin console and payments</span></li>
+</ul>
+<p style="margin: auto 0 0; padding-top: 20px; border-top: 1px solid #ECEEED; font-size: 17px; font-weight: 700">Fixed quote after the audit</p>
+</article>
+</div>
+
+<div class="skx-rv" style="flex: 1 1 300px; display: flex">
+<article class="skx-card" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 18px; padding: 32px 28px; background: #FFFFFF; border: 1px solid #D9DBDA">
+<p style="margin: 0; font-size: 10px; letter-spacing: 0.28em; color: #6E6E6E">FOR LIVE APPS</p>
+<h3 style="margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -0.04em; line-height: 1">Retain</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.4">Engineering after launch.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #646464">For live apps that need new features without new fires.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Monthly feature work</span></li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Monitoring and fixes</span></li>
+<li style="display: flex; align-items: flex-start; gap: 10px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style="flex: none; margin-top: 4px; fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3.5 8.5l3 3 6-6.5"></path></svg><span>Engineers who already know your code</span></li>
+</ul>
+<p style="margin: auto 0 0; padding-top: 20px; border-top: 1px solid #ECEEED; font-size: 17px; font-weight: 700">Monthly retainer</p>
+</article>
+</div>
+
+</div>
+<div class="skx-rv" style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #646464">Every engagement starts with the same free audit.</p>
+<a class="skx-btn" href="#contact" data-book style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: #111111; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">Book a free build audit</a>
+</div>
+</div>
+</section>
+
+<section id="faq" style="padding: clamp(72px, 9vw, 120px) 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div class="skx-rv" style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: #6E6E6E">
+<span style="white-space: nowrap">QUESTIONS</span>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: #D9DBDA"></span>
+<span style="white-space: nowrap">FOUR ANSWERS</span>
+</div>
+<h2 class="skx-rv" style="margin: 28px 0 0; font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em">Questions founders ask</h2>
+<div style="margin-top: 40px; border-top: 1px solid #111111">
+<details class="skx-rv" style="border-bottom: 1px solid #D9DBDA">
+<summary><span style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; letter-spacing: -0.01em">I already built most of it with AI. Do we start over?<span class="skx-plus" aria-hidden="true" style="flex: none; font-size: 30px; font-weight: 400; line-height: 1">+</span></span></summary>
+<p class="skx-ans" style="margin: 0 0 24px; max-width: 760px; font-size: 17px; line-height: 1.6; color: #646464">Usually not. We keep what works, often the design and the flows, and rebuild what doesn’t. The audit spells out which is which.</p>
+</details>
+<details class="skx-rv" style="border-bottom: 1px solid #D9DBDA">
+<summary><span style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; letter-spacing: -0.01em">Do you use AI?<span class="skx-plus" aria-hidden="true" style="flex: none; font-size: 30px; font-weight: 400; line-height: 1">+</span></span></summary>
+<p class="skx-ans" style="margin: 0 0 24px; max-width: 760px; font-size: 17px; line-height: 1.6; color: #646464">Every day, the way senior engineers do: to move faster, never to skip security, payments or testing. A person reviews and owns every line.</p>
+</details>
+<details class="skx-rv" style="border-bottom: 1px solid #D9DBDA">
+<summary><span style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; letter-spacing: -0.01em">Who owns the code?<span class="skx-plus" aria-hidden="true" style="flex: none; font-size: 30px; font-weight: 400; line-height: 1">+</span></span></summary>
+<p class="skx-ans" style="margin: 0 0 24px; max-width: 760px; font-size: 17px; line-height: 1.6; color: #646464">You do. Your repository, your accounts and your infrastructure, from the first commit.</p>
+</details>
+<details class="skx-rv" style="border-bottom: 1px solid #D9DBDA">
+<summary><span style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; letter-spacing: -0.01em">What does it cost?<span class="skx-plus" aria-hidden="true" style="flex: none; font-size: 30px; font-weight: 400; line-height: 1">+</span></span></summary>
+<p class="skx-ans" style="margin: 0 0 24px; max-width: 760px; font-size: 17px; line-height: 1.6; color: #646464">Every build gets a fixed quote after the audit, before any work starts.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="contact" style="background: #111111; color: #FFFFFF; padding: clamp(88px, 11vw, 160px) 0 clamp(64px, 8vw, 96px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div class="skx-rv" style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: #8C8C8C">
+<span style="white-space: nowrap">NEXT STEP</span>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: #333333"></span>
+<span style="white-space: nowrap">FREE BUILD AUDIT</span>
+</div>
+<h2 style="margin: 32px 0 0; font-size: clamp(2.5rem, 6.4vw, 5.5rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em"><span class="skx-rv" style="display: block">Your prompt got you started. </span><span class="skx-rv" style="display: block">We’ll get you shipped.</span></h2>
+<div class="skx-rv" style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px">
+<p style="margin: 0; flex: 1 1 320px; max-width: 520px; font-size: 18px; line-height: 1.6; color: #A6A6A6">Book a free build audit. Bring the idea, the repo or the half-working app.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="skx-btn" href="#contact" data-book style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: var(--gold); color: #111111; font-size: 15px; font-weight: 700; text-decoration: none">Book a free build audit</a>
+<a class="skx-ghost-d" href="#contact" data-whatsapp style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">Message us on WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #111111; border-top: 1px solid #2A2A2A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 10px; letter-spacing: 0.3em; color: #8C8C8C">
+<span>SKILLX DEVELOPMENT STUDIO</span>
+<span>WEB · IOS · ANDROID</span>
+<span>© 2026</span>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Fill these in before launch ---- */
+  var CONFIG = {
+    bookingUrl: '',      // Cal.com or Calendly link, e.g. https://cal.com/skillx/build-audit
+    whatsappNumber: '',  // country code + number, digits only, e.g. 2348012345678
+    whatsappText: 'Hi SkillX, I’d like a free build audit.',
+    metaPixelId: ''      // optional: Meta Pixel ID so ad clicks on the buttons are tracked
+  };
+
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  if (CONFIG.bookingUrl) {
+    each('[data-book]', function (a) {
+      a.href = CONFIG.bookingUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
+  if (CONFIG.whatsappNumber) {
+    each('[data-whatsapp]', function (a) {
+      a.href = 'https://wa.me/' + CONFIG.whatsappNumber.replace(/\D/g, '') + '?text=' + encodeURIComponent(CONFIG.whatsappText);
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
+  if (CONFIG.metaPixelId) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', CONFIG.metaPixelId);
+    window.fbq('track', 'PageView');
+    each('[data-book]', function (a) { a.addEventListener('click', function () { window.fbq('track', 'Schedule'); }); });
+    each('[data-whatsapp]', function (a) { a.addEventListener('click', function () { window.fbq('track', 'Contact'); }); });
+  }
+
+  /* ---- Motion: launch-review pills and the hero terminal ---- */
+  var GOLD = 'var(--gold)';
+  var LOOKS = [
+    { label: 'UNDER REVIEW', bd: '#B5B5B5', bg: '#FFFFFF', fg: '#646464' },
+    { label: 'FIX UNDERWAY', bd: '#111111', bg: '#FFFFFF', fg: '#111111' },
+    { label: 'IN PROGRESS', bd: '#111111', bg: '#111111', fg: '#FFFFFF' },
+    { label: 'DELIVERED', bd: GOLD, bg: GOLD, fg: '#111111' }
+  ];
+  var PROMPT = 'Make it ready for real users';
+  var CHECKS_AT = [2600, 3100, 3600, 4100];
+  var FIXES_AT = [6800, 7300, 7800, 8300];
+
+  var pills = document.querySelectorAll('[data-pill]');
+  var doneEl = document.querySelector('[data-done]');
+  var fillEl = document.querySelector('[data-fill]');
+  var tpill = document.querySelector('[data-tpill]');
+  var typedEl = document.querySelector('[data-typed]');
+  var caretEl = document.querySelector('[data-caret]');
+  var replyEl = document.querySelector('[data-reply]');
+  var dividerEl = document.querySelector('[data-divider]');
+  var dvLines = document.querySelectorAll('[data-dvline]');
+  var checks = [], strikes = [], fixes = [];
+  for (var k = 1; k <= 4; k++) {
+    checks.push(document.querySelector('[data-check="' + k + '"]'));
+    strikes.push(document.querySelector('[data-strike="' + k + '"]'));
+    fixes.push(document.querySelector('[data-fix="' + k + '"]'));
+  }
+
+  var cache = {};
+  function set(el, key, prop, value) {
+    if (!el || cache[key] === value) return;
+    cache[key] = value;
+    if (prop === 'text') el.textContent = value;
+    else el.style[prop] = value;
+  }
+
+  function renderBoard(bms) {
+    var t = Math.floor(bms / 650), done = 0, sum = 0;
+    for (var i = 0; i < pills.length; i++) {
+      var st = Math.max(0, Math.min(3, Math.floor(t / 2) - i));
+      if (st === 3) done++;
+      sum += st;
+      var look = LOOKS[st];
+      set(pills[i], 'p' + i + 'bd', 'borderColor', look.bd);
+      set(pills[i], 'p' + i + 'bg', 'backgroundColor', look.bg);
+      set(pills[i], 'p' + i + 'fg', 'color', look.fg);
+      set(pills[i], 'p' + i + 'tx', 'text', look.label);
+    }
+    set(doneEl, 'done', 'text', String(done));
+    set(fillEl, 'fill', 'width', Math.round((sum / (pills.length * 3 || 1)) * 100) + '%');
+  }
+
+  function renderTerminal(ms) {
+    var n = Math.max(0, Math.min(PROMPT.length, Math.floor((ms - 400) / 45)));
+    set(typedEl, 'typed', 'text', PROMPT.slice(0, n));
+    var caret;
+    if (ms >= 2000) caret = '0';
+    else if (ms >= 400 && ms < 1700) caret = '1';
+    else caret = Math.floor(ms / 400) % 2 === 0 ? '1' : '0';
+    set(caretEl, 'caret', 'opacity', caret);
+    set(replyEl, 'reply', 'opacity', ms >= 2000 ? '1' : '0');
+    for (var j = 0; j < 4; j++) {
+      var shown = ms >= CHECKS_AT[j], fixed = ms >= FIXES_AT[j];
+      set(checks[j], 'c' + j + 'o', 'opacity', shown ? '1' : '0');
+      set(checks[j], 'c' + j + 'y', 'transform', shown ? 'translateY(0px)' : 'translateY(8px)');
+      set(checks[j], 'c' + j + 'c', 'color', fixed ? '#8C8C8C' : '#D6D6D6');
+      set(strikes[j], 's' + j, 'textDecoration', fixed ? 'line-through' : 'none');
+      set(fixes[j], 'f' + j + 'o', 'opacity', fixed ? '1' : '0');
+      set(fixes[j], 'f' + j + 'x', 'transform', fixed ? 'translateX(0px)' : 'translateX(-12px)');
+    }
+    var att = ms < 4400 ? 0 : Math.min(23, 1 + Math.floor((ms - 4400) / 60));
+    var text, fg, bd;
+    if (ms >= 6300) { text = 'handed to SkillX'; fg = GOLD; bd = GOLD; }
+    else if (att > 0) { text = 'fix attempt ' + att; fg = '#D6D6D6'; bd = '#4A4A4A'; }
+    else { text = 'live preview'; fg = '#8C8C8C'; bd = '#2A2A2A'; }
+    set(tpill, 'tpt', 'text', text);
+    set(tpill, 'tpf', 'color', fg);
+    set(tpill, 'tpb', 'borderColor', bd);
+    set(dividerEl, 'dv', 'opacity', ms >= 6300 ? '1' : '0');
+    for (var d = 0; d < dvLines.length; d++) {
+      set(dvLines[d], 'dl' + d, 'transform', ms >= 6300 ? 'scaleX(1)' : 'scaleX(0)');
+    }
+  }
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) {
+    renderBoard(10400);
+    renderTerminal(9000);
+    return;
+  }
+
+  var ms = 0, bms = 0;
+  renderBoard(0);
+  renderTerminal(0);
+  setInterval(function () {
+    if (document.hidden) return;
+    ms = ms >= 11600 ? 0 : ms + 80;
+    bms = bms >= 16250 ? 0 : bms + 80;
+    renderBoard(bms);
+    renderTerminal(ms);
+  }, 80);
+})();
+</script>
+</body>
+</html>
