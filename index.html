@@ -80,6 +80,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offse
 .skx-film-btn:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
 .skx-film-btn.is-hot:focus-visible{outline-color:var(--on-ink)}
 .skx-film-btn svg{flex:none;width:14px;height:14px}
+.skx-film-btn [data-wave]{transition:opacity .3s}
 .skx-film-full{padding:0}
 .skx-film-time{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;background:var(--card);color:var(--text-3);font-size:11px;letter-spacing:.22em;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width: 480px){.skx-film-btn{min-width:48px;min-height:48px;padding:0 14px;font-size:13px}.skx-film-full{padding:0}.skx-film-time{padding:0 12px;letter-spacing:.12em}}
@@ -196,7 +197,7 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 </div>
 <div class="skx-film-bar">
 <button type="button" class="skx-film-btn is-hot" data-film-play aria-label="Play the film with sound"><svg data-icon="play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"></path></svg><svg data-icon="pause" hidden viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"></path></svg><svg data-icon="again" hidden viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 8.6A4.6 4.6 0 1 0 5 4.4"></path><path d="M4.6 1.8v2.9h2.9"></path></g></svg><span data-film-play-text>Play the film</span></button>
-<button type="button" class="skx-film-btn" data-film-sound aria-pressed="false" hidden><svg data-icon="muted" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.6L8.4 3v10L4.6 10H2z" fill="currentColor"></path><path d="M10.8 6.1l3.6 3.8M14.4 6.1l-3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><svg data-icon="sound" hidden viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.6L8.4 3v10L4.6 10H2z" fill="currentColor"></path><path d="M10.7 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span data-film-sound-text>Tap for sound</span></button>
+<button type="button" class="skx-film-btn" data-film-sound aria-pressed="false" hidden><svg data-icon="muted" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.6L8.4 3v10L4.6 10H2z" fill="currentColor"></path><path d="M10.8 6.1l3.6 3.8M14.4 6.1l-3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><svg data-icon="sound" hidden viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.6L8.4 3v10L4.6 10H2z" fill="currentColor"></path><path data-wave d="M10.7 5.6a3.4 3.4 0 0 1 0 4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path data-wave d="M12.6 3.7a6 6 0 0 1 0 8.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span data-film-sound-text>Tap for sound</span></button>
 <span class="skx-film-time" data-film-time aria-hidden="true">0:00 / 0:30</span>
 <button type="button" class="skx-film-btn skx-film-full" data-film-full aria-label="Full screen" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </div>
@@ -671,7 +672,10 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
   }
   syncUi();
 
-  /* ---- Film: plays silently once it scrolls into view; tap for sound, pause, full screen ---- */
+  /* ---- Film: starts silently as it scrolls into view. After the visitor's first tap or click anywhere
+     on the page, its sound follows the scroll: loudest with the film in the middle of the screen, fading
+     as it moves away, silent (and paused) once it is well off screen. Browsers allow no sound before
+     that first tap; scrolling alone doesn't count. ---- */
   var film = document.querySelector('[data-film]');
   var reel = film ? film.querySelector('video') : null;
   if (reel && typeof reel.play === 'function') {
@@ -680,57 +684,127 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     var playText = film.querySelector('[data-film-play-text]');
     var soundBtn = film.querySelector('[data-film-sound]');
     var soundText = film.querySelector('[data-film-sound-text]');
+    var waves = soundBtn.querySelectorAll('[data-wave]');
     var fullBtn = film.querySelector('[data-film-full]');
     var timeEl = film.querySelector('[data-film-time]');
+    var opener = document.querySelector('[data-film-open]');
+    var bookLink = document.querySelector('[data-book]');
     var header = document.querySelector('.skx-head');
     var calmFilm = false, lean = false;
     try { calmFilm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     try { lean = !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
     var canFull = !!(reel.requestFullscreen || reel.webkitRequestFullscreen || reel.webkitEnterFullscreen);
-    var started = false;   // has played at least once
-    var held = false;      // paused by the visitor, so scrolling won't restart it
-    var steerUntil = 0;    // while the hero button scrolls down, don't auto-pause
-    var finished = false;  // watched to the end with sound: rest on the end card
-    var END_CARD = 28.35;  // the film's last frames fade to black; this is the clean end card
+    // iPhones and iPads ignore video.volume, so there the fade runs through Web Audio instead.
+    var volumeWorks = (function () {
+      try { var v = document.createElement('video'); v.volume = 0.5; return Math.abs(v.volume - 0.5) < 0.01; } catch (e) { return false; }
+    })();
+
+    var NEAR = 0.12, FAR = 1.5;  // gap between the film's centre and the screen's centre, in screen heights
+    var started = false;         // has played at least once
+    var held = false;            // paused by the visitor: scrolling won't restart it
+    var soundOn = false;         // unlocked by a tap and not switched off
+    var switchedOff = false;     // the visitor turned the sound off: it stays off until they turn it on
+    var steerUntil = 0;          // while the hero button scrolls down, don't pause
+    var level = 0, applied = -1; // where the volume is heading (0 to 1), and the last value handed to Web Audio
+    var ctx = null, gain = null, fadeRaf = 0, tick = 0, wasMuted = true;
+
     var isFull = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement || reel.webkitDisplayingFullscreen); };
     var clock = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); };
     var showTime = function () {
       var total = isFinite(reel.duration) && reel.duration > 0 ? reel.duration : 30;
-      timeEl.textContent = clock(finished ? total : reel.currentTime) + ' / ' + clock(total);
+      timeEl.textContent = clock(reel.currentTime) + ' / ' + clock(total);
     };
     var showIcon = function (btn, name) {
       Array.prototype.forEach.call(btn.querySelectorAll('[data-icon]'), function (svg) {
         if (svg.getAttribute('data-icon') === name) svg.removeAttribute('hidden'); else svg.setAttribute('hidden', '');
       });
     };
+    var measure = function () {
+      var r = frame.getBoundingClientRect();
+      var top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
+      var shown = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, top)) / (r.height || 1);
+      var gap = Math.abs((r.top + r.bottom) / 2 - (top + vh) / 2) / vh;
+      return { shown: shown, gap: gap };
+    };
+    var loudness = function (gap) {   // full near the middle, easing down to silence at FAR
+      var t = Math.min(1, Math.max(0, (gap - NEAR) / (FAR - NEAR)));
+      return Math.pow(1 - t * t * (3 - 2 * t), 1.6);
+    };
+    var fade = function () {
+      fadeRaf = 0;
+      var v = reel.volume + (level - reel.volume) * 0.2;
+      if (Math.abs(level - v) < 0.004) v = level;
+      reel.volume = Math.min(1, Math.max(0, v));
+      if (v !== level) fadeRaf = requestAnimationFrame(fade);
+    };
+    var applyLevel = function (now) {
+      if (gain) {
+        if (!now && Math.abs(level - applied) < 0.002) return;
+        applied = level;
+        try {
+          if (now) gain.gain.setValueAtTime(level, ctx.currentTime);
+          else gain.gain.setTargetAtTime(level, ctx.currentTime, 0.12);
+        } catch (e) { gain.gain.value = level; }
+      } else if (volumeWorks) {
+        if (now) {
+          if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = 0; }
+          reel.volume = level;
+        } else if (!fadeRaf && reel.volume !== level) {
+          fadeRaf = requestAnimationFrame(fade);
+        }
+      }
+    };
+    var wake = function () {
+      if (ctx && ctx.state !== 'running' && ctx.resume) { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
+    };
+    var graph = function () {   // Web Audio route, only where video.volume does nothing; must run inside a tap
+      if (volumeWorks || ctx) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        ctx = new AC();
+        var source = ctx.createMediaElementSource(reel);
+        gain = ctx.createGain();
+        gain.gain.value = level;
+        source.connect(gain);
+        gain.connect(ctx.destination);
+      } catch (e) { gain = null; }
+      wake();
+    };
+    var paintLevel = function () {
+      var on = soundOn && !reel.muted && !reel.paused;
+      if (waves[0]) waves[0].style.opacity = on && level > 0.02 ? '1' : '0.3';
+      if (waves[1]) waves[1].style.opacity = on && level > 0.4 ? '1' : '0.3';
+    };
     var render = function () {
-      var playing = !reel.paused && !reel.ended;
-      var ended = finished || reel.ended;
-      showIcon(playBtn, playing ? 'pause' : ended ? 'again' : 'play');
-      playText.textContent = ended ? 'Watch again' : started ? 'Play' : 'Play the film';
+      var playing = !reel.paused;
+      var on = soundOn && !reel.muted;
+      showIcon(playBtn, playing ? 'pause' : 'play');
+      playText.textContent = started ? 'Play' : 'Play the film';
       playText.hidden = playing;
-      playBtn.setAttribute('aria-label', playing ? 'Pause the film' : ended ? 'Watch the film again' : started ? 'Play the film' : 'Play the film with sound');
+      playBtn.setAttribute('aria-label', playing ? 'Pause the film' : started ? 'Play the film' : 'Play the film with sound');
       playBtn.classList.toggle('is-hot', !playing);
       soundBtn.hidden = !started;
-      showIcon(soundBtn, reel.muted ? 'muted' : 'sound');
-      soundText.textContent = reel.muted ? 'Tap for sound' : 'Sound on';
-      soundBtn.setAttribute('aria-pressed', reel.muted ? 'false' : 'true');
-      soundBtn.setAttribute('aria-label', reel.muted ? 'Turn the sound on and start from the beginning' : 'Turn the sound off');
-      soundBtn.classList.toggle('is-hot', playing && reel.muted);
+      showIcon(soundBtn, on ? 'sound' : 'muted');
+      soundText.textContent = on ? 'Sound on' : switchedOff ? 'Sound off' : 'Tap for sound';
+      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      soundBtn.setAttribute('aria-label', on ? 'Turn the sound off' : switchedOff ? 'Turn the sound on' : 'Turn the sound on and start from the beginning');
+      soundBtn.classList.toggle('is-hot', playing && !on && !switchedOff);
       fullBtn.hidden = !started || !canFull;
       fullBtn.setAttribute('aria-label', isFull() ? 'Exit full screen' : 'Full screen');
       showTime();
+      paintLevel();
     };
-    var start = function (withSound, fromStart) {
-      if (withSound) { reel.muted = false; reel.loop = false; }
-      if (fromStart || finished || reel.ended) { try { reel.currentTime = 0; } catch (e) {} }
+    var start = function (fromStart) {
+      if (fromStart) { try { reel.currentTime = 0; } catch (e) {} }
       held = false;
-      finished = false;
       var p = reel.play();
       if (p && typeof p.then === 'function') {
         p.then(null, function () {
-          if (!reel.muted) {                       // sound refused: fall back to silent playback
-            reel.muted = true; reel.loop = true;
+          if (!reel.muted) {                  // the browser refused sound: carry on silently
+            reel.muted = true; wasMuted = true; soundOn = false;
             var retry = reel.play();
             if (retry && typeof retry.then === 'function') retry.then(null, render);
           }
@@ -739,34 +813,93 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
       }
       render();
     };
+    var update = function () {
+      tick = 0;
+      if (isFull()) { level = soundOn ? 1 : 0; applyLevel(false); return; }
+      var m = measure();
+      level = soundOn ? loudness(m.gap) : 0;
+      applyLevel(false);
+      var inRange = soundOn && m.gap < (reel.paused ? FAR : FAR + 0.1);
+      var inView = m.shown >= (reel.paused ? 0.45 : 0.01);
+      var wanted = !held && !document.hidden && (started || (!calmFilm && !lean)) && (inRange || inView);
+      if (wanted && reel.paused) start(false);
+      else if (!wanted && !reel.paused && Date.now() > steerUntil) reel.pause();
+      paintLevel();
+    };
+    var schedule = function () { if (!tick) tick = requestAnimationFrame(update); };
+    var unlock = function (restart) {   // only ever called from inside a tap, click or key press
+      level = loudness(measure().gap);
+      graph();
+      applyLevel(true);
+      reel.muted = false;
+      wasMuted = false;
+      soundOn = true;
+      switchedOff = false;
+      if (restart) start(true);
+      else if (!reel.paused) start(false);
+      else if (!volumeWorks && !held && (started || (!calmFilm && !lean))) start(false);   // iPhone: a play inside the tap lets sound through later
+      render();
+      schedule();
+    };
+    var switchOff = function () {
+      soundOn = false;
+      switchedOff = true;
+      level = 0;
+      applyLevel(true);
+      reel.muted = true;
+      wasMuted = true;
+      render();
+    };
+
     reel.muted = true;
     reel.removeAttribute('controls');
-    ['play', 'pause', 'ended', 'volumechange'].forEach(function (name) { reel.addEventListener(name, render); });
+    reel.addEventListener('play', function () { if (isFull()) held = false; render(); });
+    reel.addEventListener('pause', function () { if (isFull()) held = true; render(); });
     reel.addEventListener('playing', function () { started = true; render(); });
-    reel.addEventListener('ended', function () {
-      finished = true;
-      try { reel.currentTime = END_CARD; } catch (e) {}
-      render();
-    });
     reel.addEventListener('timeupdate', showTime);
     reel.addEventListener('loadedmetadata', showTime);
-    var onFull = function () { reel.controls = isFull(); render(); };   // native controls only while full screen
+    reel.addEventListener('volumechange', function () {
+      if (reel.muted === wasMuted) return;
+      wasMuted = reel.muted;
+      if (isFull()) { soundOn = !reel.muted; switchedOff = reel.muted; }   // the browser's own controls in full screen
+      render();
+    });
+    var onFull = function () { reel.controls = isFull(); render(); update(); };   // native controls only while full screen
     document.addEventListener('fullscreenchange', onFull);
     document.addEventListener('webkitfullscreenchange', onFull);
+    reel.addEventListener('webkitbeginfullscreen', onFull);
     reel.addEventListener('webkitendfullscreen', onFull);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); update(); });
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+
+    // The first tap, click or key press anywhere on the page switches the sound on.
+    var TAPS = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
+    var onFirstTap = function (e) {
+      if (soundOn || switchedOff) { stopListening(); return; }
+      var target = e.target;
+      if (target && (film.contains(target) || (opener && opener.contains(target)))) return;   // those handle sound themselves
+      var ua = navigator.userActivation;
+      if (ua ? !ua.isActive : (e.type !== 'click' && e.type !== 'keydown')) return;
+      unlock(false);
+      if (soundOn) stopListening();
+    };
+    var stopListening = function () { TAPS.forEach(function (t) { document.removeEventListener(t, onFirstTap, true); }); };
+    TAPS.forEach(function (t) { document.addEventListener(t, onFirstTap, true); });
 
     playBtn.addEventListener('click', function () {
-      if (!reel.paused && !reel.ended) { held = true; reel.pause(); return; }
-      if (!started || finished || reel.ended) start(true, true); else start(false, false);
+      if (!reel.paused) { held = true; reel.pause(); return; }
+      held = false;
+      if (!soundOn && !switchedOff) unlock(!started); else start(false);
     });
     soundBtn.addEventListener('click', function () {
-      if (reel.muted) start(true, true);
-      else { reel.muted = true; reel.loop = true; render(); }
+      if (soundOn && !reel.muted) switchOff();
+      else unlock(!switchedOff);   // first time: from the top with sound; after switching off: sound back where it is
     });
     // The film ends on a "Book a free build audit" button: make that part of the picture work.
-    var bookLink = document.querySelector('[data-book]');
     var onFilmCta = function (e) {
-      if (!bookLink || !(finished || reel.currentTime >= 28)) return false;
+      var t = reel.currentTime;
+      if (!bookLink || t < 28 || t > 29.8) return false;
       var box = reel.getBoundingClientRect();
       var x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
       return x > 0.31 && x < 0.69 && y > 0.69 && y < 0.83;
@@ -774,7 +907,8 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     reel.addEventListener('click', function (e) {
       if (isFull()) return;                     // full screen uses the browser's own controls
       if (onFilmCta(e)) { bookLink.click(); return; }
-      if (!reel.paused && reel.muted) start(true, true); else playBtn.click();
+      if (!reel.paused && !soundOn && !switchedOff) { unlock(true); return; }
+      playBtn.click();
     });
     fullBtn.addEventListener('click', function () {
       if (isFull()) {
@@ -789,33 +923,20 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
       } else if (reel.webkitRequestFullscreen) { reel.controls = true; reel.webkitRequestFullscreen(); }
       else native();
     });
-
-    if ('IntersectionObserver' in window) {
-      var watcher = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-            if (!held && !finished && reel.paused && !reel.ended && (started || (!calmFilm && !lean))) start(false, false);
-          } else if (!reel.paused && Date.now() > steerUntil && !isFull()) {
-            reel.pause();
-          }
-        });
-      }, { threshold: [0, 0.45] });
-      watcher.observe(frame);
-    }
-
-    var opener = document.querySelector('[data-film-open]');
     if (opener) {
       opener.addEventListener('click', function (e) {
         e.preventDefault();
         steerUntil = Date.now() + 1600;
-        start(true, true);
+        held = false;
+        unlock(true);
         var headH = header ? header.offsetHeight : 0;
         var box = frame.getBoundingClientRect();
-        var gap = Math.max(16, (window.innerHeight - headH - box.height) / 2);
-        window.scrollTo({ top: Math.max(0, window.pageYOffset + box.top - headH - gap), behavior: calmFilm ? 'auto' : 'smooth' });
+        var room = Math.max(16, (window.innerHeight - headH - box.height) / 2);
+        window.scrollTo({ top: Math.max(0, window.pageYOffset + box.top - headH - room), behavior: calmFilm ? 'auto' : 'smooth' });
       });
     }
     render();
+    update();
   }
 
   /* ---- Cost: bars grow and the difference counts up when the section scrolls into view ---- */
