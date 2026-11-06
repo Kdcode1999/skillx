@@ -68,6 +68,22 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offse
 .skx-fill{transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .skx-js [data-cost] .skx-grow{transform:scaleX(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
 .skx-js [data-cost].is-in .skx-grow{transform:none}
+.skx-film-frame{position:relative;aspect-ratio:16/9;background:#0D0D0D;border:1px solid var(--line);overflow:hidden}
+.skx-film-frame video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;display:block;background:#0D0D0D;cursor:pointer}
+.skx-film-bar{display:none}
+.skx-js .skx-film-bar{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);border-top:0}
+.skx-film-bar [hidden]{display:none !important}
+.skx-film-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:52px;min-height:52px;padding:0 18px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .25s,color .25s,opacity .25s}
+.skx-film-btn:hover{background:var(--bg-alt)}
+.skx-film-btn.is-hot{background:var(--ink);color:var(--on-ink)}
+.skx-film-btn.is-hot:hover{opacity:.88}
+.skx-film-btn:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.skx-film-btn.is-hot:focus-visible{outline-color:var(--on-ink)}
+.skx-film-btn svg{flex:none;width:14px;height:14px}
+.skx-film-full{padding:0}
+.skx-film-time{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;background:var(--card);color:var(--text-3);font-size:11px;letter-spacing:.22em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width: 480px){.skx-film-btn{min-width:48px;min-height:48px;padding:0 14px;font-size:13px}.skx-film-full{padding:0}.skx-film-time{padding:0 12px;letter-spacing:.12em}}
+.skx-film-noscript{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#FFFFFF;color:#111111;font-size:13px;font-weight:600;text-decoration:none}
 .skx-link{transition:opacity .2s}
 .skx-link:hover{opacity:.5}
 strong{font-weight:600}
@@ -82,11 +98,13 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 @keyframes skxTrack{from{letter-spacing:0em;opacity:0}to{letter-spacing:.42em;opacity:1}}
 @keyframes skxPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
 @keyframes skxMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes skxFilm{from{transform:scale(.93)}to{transform:none}}
 @keyframes skxSheen{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(330%) skewX(-20deg)}}
 @supports (animation-timeline: view()){
 .skx-rv{animation:skxUp linear backwards;animation-timeline:view();animation-range:entry 5% cover 30%}
 .skx-rule{transform-origin:left center;animation:skxDraw linear backwards;animation-timeline:view();animation-range:entry 0% cover 40%}
 .skx-prog{transform-origin:left center;animation:skxDraw linear backwards;animation-timeline:view();animation-range:cover 25% cover 60%}
+.skx-film{animation:skxFilm linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
 }
 @media (max-width: 860px){.skx-hide-sm{display:none !important}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
@@ -137,7 +155,7 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 <p class="skx-in" style="margin: 0; flex: 1 1 380px; max-width: 560px; font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.6; color: var(--text-2); animation-delay: 1250ms">We’re experienced African engineers who use AI every day. You get a properly built website or app, faster and for far less than a US or European agency.</p>
 <div class="skx-in" style="display: flex; flex-wrap: wrap; gap: 12px; animation-delay: 1400ms">
 <a class="skx-btn" href="https://wa.me/16785548488?text=Hi%20SkillX%2C%20I'd%20like%20a%20free%20build%20audit." target="_blank" rel="noopener" data-book style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; text-decoration: none">Book a free build audit</a>
-<a class="skx-ghost" href="#process" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1.5px solid var(--ink); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none">How it works</a>
+<a class="skx-ghost" href="#film" data-film-open style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 1.5px solid var(--ink); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style="flex: none; fill: currentColor"><path d="M4.5 2.8v10.4L13 8z"></path></svg>Watch how it works</a>
 </div>
 </div>
 <div style="margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line)">
@@ -158,6 +176,32 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 <p style="margin: 10px 0 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><span class="skx-dot" aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold)"></span>Taking new builds</p>
 </div>
 </div>
+</div>
+</section>
+
+<section id="film" aria-labelledby="film-title" style="padding: 0 0 clamp(56px, 7.5vw, 96px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+<div class="skx-rv" style="display: flex; align-items: center; gap: 20px; font-size: 11px; letter-spacing: 0.3em; color: var(--text-3)">
+<h2 id="film-title" style="margin: 0; font-size: inherit; font-weight: 400; letter-spacing: inherit; line-height: inherit; white-space: nowrap">FILM<span class="skx-sr">: how SkillX works, in 30 seconds</span></h2>
+<span class="skx-rule" aria-hidden="true" style="flex: 1 1 auto; height: 1px; background: var(--line)"></span>
+<span aria-hidden="true" style="white-space: nowrap">HOW IT WORKS · 0:30</span>
+</div>
+<figure class="skx-film" data-film style="margin: 24px 0 0">
+<div class="skx-film-frame" data-film-frame>
+<video muted loop playsinline preload="none" poster="media/skillx-film-poster.jpg" aria-describedby="film-desc">
+<source src="media/skillx-film-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+<source src="media/skillx-film-720.mp4" type="video/mp4">
+</video>
+<noscript><a class="skx-film-noscript" href="media/skillx-film-1080.mp4">Play the film · 0:30</a></noscript>
+</div>
+<div class="skx-film-bar">
+<button type="button" class="skx-film-btn is-hot" data-film-play aria-label="Play the film with sound"><svg data-icon="play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"></path></svg><svg data-icon="pause" hidden viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"></path></svg><svg data-icon="again" hidden viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 8.6A4.6 4.6 0 1 0 5 4.4"></path><path d="M4.6 1.8v2.9h2.9"></path></g></svg><span data-film-play-text>Play the film</span></button>
+<button type="button" class="skx-film-btn" data-film-sound aria-pressed="false" hidden><svg data-icon="muted" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.6L8.4 3v10L4.6 10H2z" fill="currentColor"></path><path d="M10.8 6.1l3.6 3.8M14.4 6.1l-3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><svg data-icon="sound" hidden viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.6L8.4 3v10L4.6 10H2z" fill="currentColor"></path><path d="M10.7 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.7a6 6 0 0 1 0 8.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span data-film-sound-text>Tap for sound</span></button>
+<span class="skx-film-time" data-film-time aria-hidden="true">0:00 / 0:30</span>
+<button type="button" class="skx-film-btn skx-film-full" data-film-full aria-label="Full screen" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<figcaption id="film-desc" class="skx-sr">A 30-second film with music and no narration. Built your app with AI? But it won’t launch: users can see each other’s private info, orders are marked paid with no money received, and it’s rejected by the App Store. SkillX Development Studio. Step 1, free audit: send the idea, or what you’ve built so far, and we tell you what works, what’s broken and what it’ll take. Step 2, a clear plan, with one fixed price agreed before we start. Step 3, we build it, step by step, with a working version for you to try along the way. Step 4, we launch, into the App Store and Google Play, and we stay with you after. Senior engineers at a fraction of the price: $100–150 an hour in North America, $80–120 in Western Europe, $30–40 with SkillX, 60–80% less per hour. Your prompt got you started. We’ll get you shipped. Book a free build audit. Web, iOS and Android.</figcaption>
+</figure>
 </div>
 </section>
 
@@ -626,6 +670,153 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     else if (mq.addListener) mq.addListener(onSystem);
   }
   syncUi();
+
+  /* ---- Film: plays silently once it scrolls into view; tap for sound, pause, full screen ---- */
+  var film = document.querySelector('[data-film]');
+  var reel = film ? film.querySelector('video') : null;
+  if (reel && typeof reel.play === 'function') {
+    var frame = film.querySelector('[data-film-frame]');
+    var playBtn = film.querySelector('[data-film-play]');
+    var playText = film.querySelector('[data-film-play-text]');
+    var soundBtn = film.querySelector('[data-film-sound]');
+    var soundText = film.querySelector('[data-film-sound-text]');
+    var fullBtn = film.querySelector('[data-film-full]');
+    var timeEl = film.querySelector('[data-film-time]');
+    var header = document.querySelector('.skx-head');
+    var calmFilm = false, lean = false;
+    try { calmFilm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { lean = !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+    var canFull = !!(reel.requestFullscreen || reel.webkitRequestFullscreen || reel.webkitEnterFullscreen);
+    var started = false;   // has played at least once
+    var held = false;      // paused by the visitor, so scrolling won't restart it
+    var steerUntil = 0;    // while the hero button scrolls down, don't auto-pause
+    var finished = false;  // watched to the end with sound: rest on the end card
+    var END_CARD = 28.35;  // the film's last frames fade to black; this is the clean end card
+    var isFull = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement || reel.webkitDisplayingFullscreen); };
+    var clock = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); };
+    var showTime = function () {
+      var total = isFinite(reel.duration) && reel.duration > 0 ? reel.duration : 30;
+      timeEl.textContent = clock(finished ? total : reel.currentTime) + ' / ' + clock(total);
+    };
+    var showIcon = function (btn, name) {
+      Array.prototype.forEach.call(btn.querySelectorAll('[data-icon]'), function (svg) {
+        if (svg.getAttribute('data-icon') === name) svg.removeAttribute('hidden'); else svg.setAttribute('hidden', '');
+      });
+    };
+    var render = function () {
+      var playing = !reel.paused && !reel.ended;
+      var ended = finished || reel.ended;
+      showIcon(playBtn, playing ? 'pause' : ended ? 'again' : 'play');
+      playText.textContent = ended ? 'Watch again' : started ? 'Play' : 'Play the film';
+      playText.hidden = playing;
+      playBtn.setAttribute('aria-label', playing ? 'Pause the film' : ended ? 'Watch the film again' : started ? 'Play the film' : 'Play the film with sound');
+      playBtn.classList.toggle('is-hot', !playing);
+      soundBtn.hidden = !started;
+      showIcon(soundBtn, reel.muted ? 'muted' : 'sound');
+      soundText.textContent = reel.muted ? 'Tap for sound' : 'Sound on';
+      soundBtn.setAttribute('aria-pressed', reel.muted ? 'false' : 'true');
+      soundBtn.setAttribute('aria-label', reel.muted ? 'Turn the sound on and start from the beginning' : 'Turn the sound off');
+      soundBtn.classList.toggle('is-hot', playing && reel.muted);
+      fullBtn.hidden = !started || !canFull;
+      fullBtn.setAttribute('aria-label', isFull() ? 'Exit full screen' : 'Full screen');
+      showTime();
+    };
+    var start = function (withSound, fromStart) {
+      if (withSound) { reel.muted = false; reel.loop = false; }
+      if (fromStart || finished || reel.ended) { try { reel.currentTime = 0; } catch (e) {} }
+      held = false;
+      finished = false;
+      var p = reel.play();
+      if (p && typeof p.then === 'function') {
+        p.then(null, function () {
+          if (!reel.muted) {                       // sound refused: fall back to silent playback
+            reel.muted = true; reel.loop = true;
+            var retry = reel.play();
+            if (retry && typeof retry.then === 'function') retry.then(null, render);
+          }
+          render();
+        });
+      }
+      render();
+    };
+    reel.muted = true;
+    reel.removeAttribute('controls');
+    ['play', 'pause', 'ended', 'volumechange'].forEach(function (name) { reel.addEventListener(name, render); });
+    reel.addEventListener('playing', function () { started = true; render(); });
+    reel.addEventListener('ended', function () {
+      finished = true;
+      try { reel.currentTime = END_CARD; } catch (e) {}
+      render();
+    });
+    reel.addEventListener('timeupdate', showTime);
+    reel.addEventListener('loadedmetadata', showTime);
+    var onFull = function () { reel.controls = isFull(); render(); };   // native controls only while full screen
+    document.addEventListener('fullscreenchange', onFull);
+    document.addEventListener('webkitfullscreenchange', onFull);
+    reel.addEventListener('webkitendfullscreen', onFull);
+
+    playBtn.addEventListener('click', function () {
+      if (!reel.paused && !reel.ended) { held = true; reel.pause(); return; }
+      if (!started || finished || reel.ended) start(true, true); else start(false, false);
+    });
+    soundBtn.addEventListener('click', function () {
+      if (reel.muted) start(true, true);
+      else { reel.muted = true; reel.loop = true; render(); }
+    });
+    // The film ends on a "Book a free build audit" button: make that part of the picture work.
+    var bookLink = document.querySelector('[data-book]');
+    var onFilmCta = function (e) {
+      if (!bookLink || !(finished || reel.currentTime >= 28)) return false;
+      var box = reel.getBoundingClientRect();
+      var x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+      return x > 0.31 && x < 0.69 && y > 0.69 && y < 0.83;
+    };
+    reel.addEventListener('click', function (e) {
+      if (isFull()) return;                     // full screen uses the browser's own controls
+      if (onFilmCta(e)) { bookLink.click(); return; }
+      if (!reel.paused && reel.muted) start(true, true); else playBtn.click();
+    });
+    fullBtn.addEventListener('click', function () {
+      if (isFull()) {
+        if (document.exitFullscreen) document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        return;
+      }
+      var native = function () { if (typeof reel.webkitEnterFullscreen === 'function') reel.webkitEnterFullscreen(); };
+      if (reel.requestFullscreen) {
+        reel.controls = true;
+        var f = reel.requestFullscreen();
+        if (f && typeof f.then === 'function') f.then(null, function () { reel.controls = false; native(); });
+      } else if (reel.webkitRequestFullscreen) { reel.controls = true; reel.webkitRequestFullscreen(); }
+      else native();
+    });
+
+    if ('IntersectionObserver' in window) {
+      var watcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+            if (!held && !finished && reel.paused && !reel.ended && (started || (!calmFilm && !lean))) start(false, false);
+          } else if (!reel.paused && Date.now() > steerUntil && !isFull()) {
+            reel.pause();
+          }
+        });
+      }, { threshold: [0, 0.45] });
+      watcher.observe(frame);
+    }
+
+    var opener = document.querySelector('[data-film-open]');
+    if (opener) {
+      opener.addEventListener('click', function (e) {
+        e.preventDefault();
+        steerUntil = Date.now() + 1600;
+        start(true, true);
+        var headH = header ? header.offsetHeight : 0;
+        var box = frame.getBoundingClientRect();
+        var gap = Math.max(16, (window.innerHeight - headH - box.height) / 2);
+        window.scrollTo({ top: Math.max(0, window.pageYOffset + box.top - headH - gap), behavior: calmFilm ? 'auto' : 'smooth' });
+      });
+    }
+    render();
+  }
 
   /* ---- Cost: bars grow and the difference counts up when the section scrolls into view ---- */
   var cost = document.querySelector('[data-cost]');
