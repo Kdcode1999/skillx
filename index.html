@@ -69,6 +69,20 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offse
 .skx-w>span{display:inline-block}
 .skx-rule,.skx-prog{transform-origin:left center}
 .skx-cells>*{box-shadow:0 0 0 1px var(--line)}
+/* corner sound switch: equaliser bars move while sound is on */
+.skx-sound{display:none}
+.skx-js .skx-sound{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:40;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.1);transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.skx-sound:hover{border-color:var(--ink);transform:translateY(-2px)}
+.skx-sound:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.skx-eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+.skx-eq i{display:block;width:3px;height:3px;background:currentColor;transition:height .3s}
+.skx-sound.is-on .skx-eq i{height:8px;animation:skxEq .9s ease-in-out infinite}
+.skx-sound.is-on .skx-eq i:nth-child(2){height:14px;animation-delay:-.35s}
+.skx-sound.is-on .skx-eq i:nth-child(3){height:6px;animation-delay:-.6s}
+.skx-sound.is-on .skx-eq i:nth-child(4){height:11px;animation-delay:-.15s}
+@keyframes skxEq{0%,100%{height:4px}50%{height:16px}}
+.skx-sound-x{position:absolute;width:24px;height:2px;background:currentColor;transform:rotate(-45deg);opacity:0;transition:opacity .2s}
+.skx-sound.is-off .skx-sound-x{opacity:1}
 section[id]{scroll-margin-top:64px}
 h2{text-wrap:balance}
 /* Earnings calculator: always a dark block with the lime result card, in both themes */
@@ -828,6 +842,7 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
 </footer>
 
 </div>
+<button type="button" class="skx-sound" data-sound-toggle aria-pressed="false" aria-label="Turn sound on" title="Sound off"><span class="skx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="skx-sound-x" aria-hidden="true"></span></button>
 <script>
 (function () {
   'use strict';
@@ -907,6 +922,259 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     else if (mq.addListener) mq.addListener(onSystem);
   }
   syncUi();
+
+  /* ---- Sound: every effect is synthesised with Web Audio (no files), timed to its animation.
+     Browsers allow sound only after a tap, click or key press, so everything stays silent until then.
+     The corner button turns all sound on the page on or off, the film included, and is remembered. ---- */
+  /* sfx-factory-start */
+  var makeSounds = function (ac, dest, noiseBuf) {
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var at = function (delay) { return ac.currentTime + 0.004 + Math.max(0, delay || 0) / 1000; };
+    var env = function (t, peak, attack, decay) {
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+      g.connect(dest);
+      return g;
+    };
+    var tone = function (o) {   // t, f, f2?, glide?, type?, peak, attack?, decay, lp?
+      var osc = ac.createOscillator(), a = o.attack || 0.003;
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(o.f, o.t);
+      if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, o.t + (o.glide || o.decay));
+      var g = env(o.t, o.peak, a, o.decay);
+      if (o.lp) {
+        var lp = ac.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = o.lp;
+        osc.connect(lp); lp.connect(g);
+      } else osc.connect(g);
+      osc.start(o.t);
+      osc.stop(o.t + a + o.decay + 0.05);
+    };
+    var hiss = function (o) {   // t, f, f2?, sweep?, type?, q?, peak, attack?, decay
+      var src = ac.createBufferSource(), a = o.attack || 0.001;
+      src.buffer = noiseBuf;
+      var bq = ac.createBiquadFilter();
+      bq.type = o.type || 'bandpass';
+      bq.frequency.setValueAtTime(o.f, o.t);
+      if (o.f2) bq.frequency.exponentialRampToValueAtTime(o.f2, o.t + (o.sweep || o.decay));
+      bq.Q.value = o.q || 1;
+      var g = env(o.t, o.peak, a, o.decay);
+      src.connect(bq); bq.connect(g);
+      src.start(o.t, Math.random() * (noiseBuf.duration - 0.8));
+      src.stop(o.t + a + o.decay + 0.05);
+    };
+    var bell = function (t, f, peak, decay) {   // struck metal: a few slightly stretched partials
+      tone({ t: t, f: f, peak: peak, decay: decay });
+      tone({ t: t, f: f * 2.01, peak: peak * 0.32, decay: decay * 0.55 });
+      tone({ t: t, f: f * 3.03, peak: peak * 0.1, decay: decay * 0.3 });
+    };
+    var tick = function (t, f, peak) {
+      tone({ t: t, type: 'triangle', f: f, peak: peak, decay: 0.018 });
+      hiss({ t: t, type: 'highpass', f: 5200, peak: peak * 0.45, decay: 0.004 });
+    };
+    var N = { C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760, B6: 1975.53, C7: 2093, E7: 2637.02 };
+    return {
+      // typewriter: type bar crack + clack + platen thud, a little different every key
+      key: function (delay) {
+        var t = at(delay), v = rnd(0.8, 1.1);
+        hiss({ t: t, type: 'highpass', f: 4200, q: 0.7, peak: 0.1 * v, decay: 0.01 });
+        hiss({ t: t + 0.002, f: rnd(1700, 2700), q: 1.6, peak: 0.24 * v, decay: rnd(0.022, 0.036) });
+        tone({ t: t + 0.003, f: rnd(150, 190), f2: 75, peak: 0.1 * v, decay: 0.045 });
+      },
+      space: function (delay) {
+        var t = at(delay);
+        hiss({ t: t, f: rnd(650, 850), q: 0.9, peak: rnd(0.15, 0.2), decay: 0.05 });
+        tone({ t: t, f: rnd(95, 110), f2: 58, peak: 0.18, decay: 0.07 });
+      },
+      // end of the line: the typewriter bell, then the carriage return ratchet and its stop
+      bell: function (delay) { bell(at(delay), 2490, 0.12, 0.9); },
+      carriage: function (delay) {
+        var t = at(delay), step = 0.022;
+        for (var i = 0; i < 12; i++) {
+          hiss({ t: t, f: rnd(2600, 3400), q: 2.2, peak: 0.05, decay: 0.007 });
+          t += step; step = Math.max(0.011, step * 0.93);
+        }
+        hiss({ t: t, f: 900, q: 1, peak: 0.2, decay: 0.06 });
+        tone({ t: t, f: 92, f2: 55, peak: 0.22, decay: 0.12 });
+      },
+      // a launch check fails: short muted low thud, a step lower each time
+      fail: function (i, delay) {
+        var t = at(delay), f = 175 * Math.pow(2, -(i || 0) / 12);
+        tone({ t: t, type: 'square', f: f, f2: f * 0.78, lp: 950, peak: 0.1, decay: 0.15 });
+        tone({ t: t, f: f * 0.5, peak: 0.13, decay: 0.18 });
+        hiss({ t: t, type: 'lowpass', f: 700, peak: 0.07, decay: 0.05 });
+      },
+      // the AI retrying, over and over
+      retry: function (delay) {
+        tone({ t: at(delay), type: 'square', f: rnd(1900, 2700), lp: 4200, peak: 0.032, decay: 0.012 });
+      },
+      // handed to SkillX: a rising whoosh that lands on two confident notes
+      handoff: function (delay) {
+        var t = at(delay);
+        hiss({ t: t, f: 380, f2: 3200, sweep: 0.32, q: 0.8, peak: 0.12, attack: 0.2, decay: 0.2 });
+        bell(t + 0.3, 783.99, 0.08, 0.3);
+        bell(t + 0.39, N.C6, 0.1, 0.45);
+      },
+      // a fix lands: glassy chime climbing C E G C
+      fix: function (i, delay) {
+        var t = at(delay);
+        hiss({ t: t, type: 'highpass', f: 6000, peak: 0.03, decay: 0.006 });
+        bell(t, [N.C6, N.E6, N.G6, N.C7][Math.min(3, i || 0)], 0.13, 0.55);
+      },
+      // fix board: FIXING / TESTING ticks, FIXED chimes up the scale, all six fixed gets a flourish
+      step: function (st, done, delay) {
+        var t = at(delay);
+        if (st === 3) bell(t, [N.C6, N.D6, N.E6, N.G6, N.A6, N.C7][Math.max(0, Math.min(5, done - 1))], 0.1, 0.45);
+        else tick(t, st === 2 ? 990 : 660, 0.07);
+      },
+      flourish: function (delay) {
+        var t = at(delay);
+        [N.C6, N.E6, N.G6, N.C7, N.E7].forEach(function (f, i) { bell(t + 0.12 + i * 0.055, f, 0.075, 0.6); });
+      },
+      // bars growing / a line drawing: an airy rise
+      swell: function (dur, delay) {
+        var t = at(delay), d = dur || 1.1;
+        hiss({ t: t, f: 260, f2: 2100, sweep: d, q: 0.7, peak: 0.09, attack: d * 0.7, decay: d * 0.5 });
+        tone({ t: t, f: 196, f2: 392, glide: d, peak: 0.035, attack: d * 0.6, decay: d * 0.5 });
+      },
+      // numbers counting up: soft ticks that climb with the count, then a lock-in ding
+      count: function (p, delay) { tick(at(delay), 900 + (p || 0) * 900, 0.045); },
+      lock: function (delay) {
+        var t = at(delay);
+        bell(t, N.E6, 0.09, 0.4);
+        bell(t + 0.06, N.B6, 0.07, 0.5);
+      },
+      // revenue: cha-ching
+      coin: function (delay) {
+        var t = at(delay);
+        hiss({ t: t, f: 5000, q: 0.8, peak: 0.1, decay: 0.06 });
+        hiss({ t: t, f: 2500, q: 1.5, peak: 0.07, decay: 0.04 });
+        bell(t + 0.08, 2637.02, 0.1, 0.5);
+        tone({ t: t + 0.08, f: 3951.07, peak: 0.05, decay: 0.32 });
+        bell(t + 0.16, 3520, 0.07, 0.6);
+      },
+      down: function (delay) { tone({ t: at(delay), type: 'triangle', f: 520, f2: 340, peak: 0.06, decay: 0.09 }); },
+      // slider detents, pitched by position
+      detent: function (p, delay) { tick(at(delay), 700 + (p || 0) * 1100, 0.04); },
+      click: function (delay) {
+        var t = at(delay);
+        hiss({ t: t, type: 'highpass', f: 3000, peak: 0.08, decay: 0.006 });
+        tone({ t: t, type: 'triangle', f: 1400, peak: 0.05, decay: 0.02 });
+      },
+      // headline words popping up one by one
+      word: function (i, delay) {
+        var f = 420 + (i || 0) * 45;
+        tone({ t: at(delay), f: f, f2: f * 1.5, glide: 0.04, peak: 0.06, decay: 0.07 });
+      },
+      // section headings sliding in: a soft breath of air
+      whoosh: function (delay) {
+        hiss({ t: at(delay), f: 600, f2: 2400, sweep: 0.35, q: 0.6, peak: 0.045, attack: 0.15, decay: 0.25 });
+      },
+      // light/dark switch
+      toggle: function (delay) {
+        var t = at(delay);
+        hiss({ t: t, f: 2300, q: 1.2, peak: 0.12, decay: 0.012 });
+        tone({ t: t, f: 210, f2: 120, peak: 0.08, decay: 0.03 });
+        hiss({ t: t + 0.07, f: 1500, q: 1.2, peak: 0.09, decay: 0.012 });
+        tone({ t: t + 0.07, f: 160, f2: 100, peak: 0.06, decay: 0.03 });
+      },
+      // FAQ answer opening (up) or closing (down)
+      pop: function (open, delay) {
+        tone({ t: at(delay), f: open ? 320 : 640, f2: open ? 640 : 320, glide: 0.08, peak: 0.07, decay: 0.1 });
+      },
+      hello: function (delay) {
+        var t = at(delay);
+        bell(t, N.C6, 0.08, 0.3);
+        bell(t + 0.08, N.G6, 0.08, 0.4);
+      }
+    };
+  };
+  /* sfx-factory-end */
+
+  var sfx = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, kit = null;
+    var wanted = true;
+    try { wanted = localStorage.getItem('skx-sound') !== 'off'; } catch (e) {}
+    var btn = document.querySelector('[data-sound-toggle]');
+    var running = function () { return !!(ctx && ctx.state === 'running'); };
+    var paint = function () {
+      if (!btn) return;
+      var on = wanted && running();
+      btn.classList.toggle('is-on', on);
+      btn.classList.toggle('is-off', !wanted);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+      btn.setAttribute('title', on ? 'Sound on' : 'Sound off');
+    };
+    var boot = function () {   // only ever called from inside a tap, click or key press
+      if (!AC) return false;
+      if (!ctx) {
+        try {
+          try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+          ctx = new AC();
+          var comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 4;
+          comp.attack.value = 0.003; comp.release.value = 0.12;
+          var master = ctx.createGain();
+          master.gain.value = 0.75;
+          master.connect(comp); comp.connect(ctx.destination);
+          var len = Math.floor(ctx.sampleRate * 1.5), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          kit = makeSounds(ctx, master, buf);
+          if (ctx.addEventListener) ctx.addEventListener('statechange', paint);
+        } catch (e) { ctx = null; kit = null; return false; }
+      }
+      if (ctx.state !== 'running' && ctx.resume) { var r = ctx.resume(); if (r && r.then) r.then(paint, function () {}); }
+      paint();
+      return true;
+    };
+    var api = {
+      wanted: function () { return wanted; },
+      // play a sound by name if sound is on, unlocked and the page is visible
+      play: function (name) {
+        if (!wanted || !kit || !running() || document.hidden || !kit[name]) return;
+        try { kit[name].apply(null, Array.prototype.slice.call(arguments, 1)); } catch (e) {}
+      }
+    };
+    // the first tap, click or key press anywhere unlocks sound (and wakes it again after the phone suspends it)
+    var onTap = function (e) {
+      if (!wanted || running()) return;
+      var target = e.target;
+      if (target && target.closest && target.closest('[data-sound-toggle]')) return;
+      var ua = navigator.userActivation;
+      if (ua ? !ua.isActive : (e.type !== 'click' && e.type !== 'keydown')) return;
+      boot();
+    };
+    ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'].forEach(function (t) { document.addEventListener(t, onTap, true); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && ctx && wanted && ctx.state !== 'running' && ctx.resume) { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
+    });
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (wanted && running()) {
+          wanted = false;
+          try { localStorage.setItem('skx-sound', 'off'); } catch (e) {}
+        } else {
+          wanted = true;
+          try { localStorage.removeItem('skx-sound'); } catch (e) {}
+          boot();
+          if (kit) { try { kit.hello(); } catch (e) {} }
+        }
+        // the film follows the same switch
+        try { document.dispatchEvent(new CustomEvent('skx-sound', { detail: { on: wanted } })); } catch (e) {}
+        paint();
+      });
+    }
+    paint();
+    return api;
+  })();
+  if (toggle) toggle.addEventListener('click', function () { sfx.play('toggle'); });
+  Array.prototype.forEach.call(document.querySelectorAll('#faq details'), function (d) {
+    d.addEventListener('toggle', function () { sfx.play('pop', d.open); });
+  });
 
   /* ---- Film: starts silently as it scrolls into view. After the visitor's first tap or click anywhere
      on the page, its sound follows the scroll: loudest with the film in the middle of the screen, fading
@@ -1114,6 +1382,7 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     var onFirstTap = function (e) {
       if (soundOn || switchedOff) { stopListening(); return; }
       var target = e.target;
+      if (!sfx.wanted() || (target && target.closest && target.closest('[data-sound-toggle]'))) return;   // sound switched off in the corner
       if (target && (film.contains(target) || (opener && opener.contains(target)))) return;   // those handle sound themselves
       var ua = navigator.userActivation;
       if (ua ? !ua.isActive : (e.type !== 'click' && e.type !== 'keydown')) return;
@@ -1171,6 +1440,10 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
         window.scrollTo({ top: Math.max(0, window.pageYOffset + box.top - headH - room), behavior: calmFilm ? 'auto' : 'smooth' });
       });
     }
+    document.addEventListener('skx-sound', function (e) {   // the corner switch
+      if (e.detail && e.detail.on) { if (!soundOn) unlock(false); }
+      else if (soundOn) switchOff();
+    });
     render();
     update();
   }
@@ -1218,7 +1491,7 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
         var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
         return (Math.round(ra.top) - Math.round(rb.top)) || (ra.left - rb.left);
       });
-      var base = 0, step = 0;
+      var base = 0, step = 0, words = 0;
       if (firstPass) batch.forEach(function (el) { if (el.hasAttribute('data-first-delay')) base = Math.max(base, parseFloat(el.getAttribute('data-first-delay')) || 0); });
       batch.forEach(function (el) {
         var m = moving(el);
@@ -1226,6 +1499,10 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
         if (m) m.style.animationDelay = delay;
         el.classList.toggle('from-top', goingUp && !firstPass);
         el.classList.add('is-seen');
+        var wait = parseFloat(delay) || 0;
+        if (el.classList.contains('skx-w')) sfx.play('word', words++, wait + 60);
+        else if (el.tagName === 'H2') sfx.play('whoosh', wait);
+        else if (el.classList.contains('skx-prog')) sfx.play('swell', 1.6, wait);
       });
       firstPass = false;
     };
@@ -1269,11 +1546,16 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
         if (tweenRaf) cancelAnimationFrame(tweenRaf);
         if (calcCalm) { shown = { m: goal.m, w: goal.w, y: goal.y, n: goal.n }; paint(shown); return; }
         var from = { m: shown.m, w: shown.w, y: shown.y, n: shown.n }, t0 = null, span = intro ? 1200 : 420;
+        var counting = intro, lastTick = 0;
         var step = function (ts) {
           if (t0 === null) t0 = ts;
           var p = Math.min(1, (ts - t0) / span), e = 1 - Math.pow(1 - p, 3);
           ['m', 'w', 'y', 'n'].forEach(function (k) { shown[k] = from[k] + (goal[k] - from[k]) * e; });
           paint(shown);
+          if (counting) {   // the count-up on arrival ticks, then lands with a cha-ching
+            if (p < 1 && ts - lastTick > 45) { sfx.play('count', e); lastTick = ts; }
+            if (p >= 1 && goal.m > 0) sfx.play('coin');
+          }
           tweenRaf = p < 1 ? requestAnimationFrame(step) : 0;
         };
         tweenRaf = requestAnimationFrame(step);
@@ -1301,13 +1583,29 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
         sayTimer = setTimeout(function () { sayEl.textContent = 'About ' + money(goal.m) + ' a month, ' + money(goal.y) + ' a year, or ' + money(goal.n) + ' a month after store fees.'; }, 600);
         if (animate) { intro = false; tween(); } else { shown = { m: goal.m, w: goal.w, y: goal.y, n: goal.n }; paint(shown); }
       };
-      Array.prototype.forEach.call(calc.querySelectorAll('input[name="skx-billing"]'), function (r) { r.addEventListener('change', function () { update(true); }); });
-      priceIn.addEventListener('input', function () { update(true); });
-      subsIn.addEventListener('input', function () { update(true); });
-      feeIn.addEventListener('change', function () { update(true); });
-      Array.prototype.forEach.call(calc.querySelectorAll('[data-price]'), function (b) { b.addEventListener('click', function () { priceIn.value = b.getAttribute('data-price'); update(true); }); });
-      Array.prototype.forEach.call(calc.querySelectorAll('[data-subs]'), function (b) { b.addEventListener('click', function () { subsIn.value = b.getAttribute('data-subs'); update(true); }); });
+      // when the visitor stops changing things: cha-ching if the revenue went up, a soft drop if it went down
+      var settled = 0, settleTimer = 0, lastDetent = 0;
+      var settle = function () {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () {
+          if (goal.m > settled * 1.005) sfx.play('coin');
+          else if (goal.m < settled * 0.995) sfx.play('down');
+          settled = goal.m;
+        }, 380);
+      };
+      var changed = function () { update(true); settle(); };
+      Array.prototype.forEach.call(calc.querySelectorAll('input[name="skx-billing"]'), function (r) { r.addEventListener('change', function () { sfx.play('click'); changed(); }); });
+      priceIn.addEventListener('input', changed);
+      subsIn.addEventListener('input', function () {
+        var now = Date.now();
+        if (now - lastDetent > 35) { sfx.play('detent', (+subsIn.value - +subsIn.min) / (+subsIn.max - +subsIn.min)); lastDetent = now; }
+        changed();
+      });
+      feeIn.addEventListener('change', function () { sfx.play('click'); changed(); });
+      Array.prototype.forEach.call(calc.querySelectorAll('[data-price]'), function (b) { b.addEventListener('click', function () { sfx.play('click'); priceIn.value = b.getAttribute('data-price'); changed(); }); });
+      Array.prototype.forEach.call(calc.querySelectorAll('[data-subs]'), function (b) { b.addEventListener('click', function () { sfx.play('click'); subsIn.value = b.getAttribute('data-subs'); changed(); }); });
       update(false);
+      settled = goal.m;
       // like the rest of the page, the figures count up from zero every time they come back on screen
       var zero = function () { shown = { m: 0, w: 0, y: 0, n: 0 }; paint(shown); };
       if (!calcCalm && watchScreen(outs.m, function () {
@@ -1331,14 +1629,18 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     var revealCost = function () {
       cost.classList.add('is-in');
       if (still) return;
+      sfx.play('swell', 1.2);
       var targets = Array.prototype.map.call(counts, function (el) { return +el.getAttribute('data-count'); });
-      var t0 = null;
+      var t0 = null, lastTick = 0, lastShown = 0;
       if (countRaf) cancelAnimationFrame(countRaf);
       var step = function (ts) {
         if (t0 === null) t0 = ts;
         var p = Math.min(1, (ts - t0) / 1400);
         var eased = 1 - Math.pow(1 - p, 3);
         Array.prototype.forEach.call(counts, function (el, i) { el.textContent = String(Math.round(targets[i] * eased)); });
+        var top = Math.round(targets[targets.length - 1] * eased);
+        if (p < 1 && top !== lastShown && ts - lastTick > 40) { sfx.play('count', eased); lastTick = ts; lastShown = top; }
+        if (p >= 1) sfx.play('lock');
         countRaf = p < 1 ? requestAnimationFrame(step) : 0;
       };
       countRaf = requestAnimationFrame(step);
@@ -1365,6 +1667,20 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
     { label: 'FIXED', bd: LIME, bg: LIME, fg: '#111111' }
   ];
   var PROMPT = 'Make it ready for real users';
+  // when each character lands: an uneven, human rhythm with a beat on the space bar, same 1.26 s overall
+  var TYPE_AT = (function () {
+    var raw = [], seed = 11, sum = 0, acc = 0, out = [];
+    for (var i = 0; i < PROMPT.length; i++) {
+      seed = (seed * 9301 + 49297) % 233280;
+      var f = 0.7 + (seed / 233280) * 0.6;
+      if (PROMPT.charAt(i) === ' ') f += 0.35;
+      if (i && PROMPT.charAt(i - 1) === ' ') f += 0.15;
+      raw.push(f); sum += f;
+    }
+    for (var j = 0; j < raw.length; j++) { acc += raw[j]; out.push(400 + Math.round(acc / sum * 1260)); }
+    return out;
+  })();
+  var typedAt = function (ms) { var n = 0; while (n < TYPE_AT.length && ms >= TYPE_AT[n]) n++; return n; };
   var CHECKS_AT = [2600, 3100, 3600, 4100];
   var FIXES_AT = [6800, 7300, 7800, 8300];
 
@@ -1409,7 +1725,7 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
   }
 
   function renderTerminal(ms) {
-    var n = Math.max(0, Math.min(PROMPT.length, Math.floor((ms - 400) / 45)));
+    var n = typedAt(ms);
     set(typedEl, 'typed', 'text', PROMPT.slice(0, n));
     var caret;
     if (ms >= 2000) caret = '0';
@@ -1452,16 +1768,65 @@ details[open] .skx-ans{animation:skxUp .55s cubic-bezier(.16,.84,.24,1) backward
   var termOn = false, boardOn = false;
   renderBoard(0);
   renderTerminal(0);
+
+  // What the terminal and the board show at a moment, so each change can get its sound.
+  var termState = function (t) {
+    var c = 0, f = 0;
+    for (var j = 0; j < 4; j++) { if (t >= CHECKS_AT[j]) c++; if (t >= FIXES_AT[j]) f++; }
+    return { n: typedAt(t), bell: t >= 1720, ret: t >= 1840, c: c, att: t < 4400 ? 0 : Math.min(23, 1 + Math.floor((t - 4400) / 60)), hand: t >= 6300, f: f };
+  };
+  var boardState = function (t) {
+    var step = Math.floor(Math.floor(t / 650) / 2), st = [], done = 0;
+    for (var i = 0; i < pills.length; i++) { st.push(Math.max(0, Math.min(3, step - i))); if (st[i] === 3) done++; }
+    return { st: st, done: done };
+  };
+  var termWas = null, boardWas = null;
+  var termSounds = function (t) {
+    var now = termState(t), was = termWas;
+    termWas = now;
+    if (!was) return;
+    for (var i = was.n; i < now.n; i++) sfx.play(PROMPT.charAt(i) === ' ' ? 'space' : 'key', 0);
+    if (now.bell && !was.bell) sfx.play('bell');
+    if (now.ret && !was.ret) sfx.play('carriage');
+    for (var c = was.c; c < now.c; c++) sfx.play('fail', c);
+    if (now.att > was.att) sfx.play('retry');
+    if (now.hand && !was.hand) sfx.play('handoff');
+    for (var f = was.f; f < now.f; f++) sfx.play('fix', f);
+  };
+  var boardSounds = function (t) {
+    var now = boardState(t), was = boardWas;
+    boardWas = now;
+    if (!was) return;
+    var best = -1;
+    for (var i = 0; i < now.st.length; i++) if (now.st[i] > was.st[i]) best = Math.max(best, now.st[i]);
+    if (best >= 1) sfx.play('step', best, now.done);
+    if (now.done === now.st.length && was.done < now.st.length) sfx.play('flourish');
+  };
   // Both start over from the beginning every time they come back on screen, and only run while visible.
   var termBox = typedEl ? typedEl.closest('figure') : null;
   var boardBox = pills.length ? pills[0].closest('article').parentElement : null;
-  if (!watchScreen(termBox, function () { if (!termOn) { ms = 0; renderTerminal(0); } termOn = true; }, function () { termOn = false; })) termOn = true;
-  if (!watchScreen(boardBox, function () { if (!boardOn) { bms = 0; renderBoard(0); } boardOn = true; }, function () { boardOn = false; })) boardOn = true;
-  setInterval(function () {
-    if (document.hidden) return;
-    if (termOn) { ms = ms >= 11600 ? 0 : ms + 80; renderTerminal(ms); }
-    if (boardOn) { bms = bms >= 16250 ? 0 : bms + 80; renderBoard(bms); }
-  }, 80);
+  if (!watchScreen(termBox, function () { if (!termOn) { ms = 0; termWas = null; renderTerminal(0); } termOn = true; }, function () { termOn = false; })) termOn = true;
+  if (!watchScreen(boardBox, function () { if (!boardOn) { bms = 0; boardWas = null; renderBoard(0); } boardOn = true; }, function () { boardOn = false; })) boardOn = true;
+  // one clock per frame, so every character, cross, tick and chime lands on the frame it appears
+  var lastFrame = 0;
+  var tickFrame = function (now) {
+    var dt = lastFrame ? Math.min(100, now - lastFrame) : 16;
+    lastFrame = now;
+    if (!document.hidden) {
+      if (termOn) {
+        ms += dt;
+        if (ms >= 11600) { ms = 0; termWas = null; }
+        renderTerminal(ms); termSounds(ms);
+      }
+      if (boardOn) {
+        bms += dt;
+        if (bms >= 16250) { bms = 0; boardWas = null; }
+        renderBoard(bms); boardSounds(bms);
+      }
+    }
+    requestAnimationFrame(tickFrame);
+  };
+  requestAnimationFrame(tickFrame);
 })();
 </script>
 </body>
